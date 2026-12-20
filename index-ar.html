@@ -1,20 +1,32 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ROUTEWISE — ندفع الاقتصادات قُدُماً</title>
+<title>ROUTEWISE — Moving Economies Forward</title>
+<meta name="google-site-verification" content="wmU0NyRNIWtvztmF3Ca_nvvWT-TQV5_Ev0GnEhXaQoA" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M8%2023C8%2015%2013%2016%2016%2016S24%2017%2024%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2223%22%20r%3D%223%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%228%22%20r%3D%223%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E" />
-<meta name="description" content="ROUTEWISE بتوصّل الشاحنين بآلاف الناقلين اللي يقدروا يعتمدوا عليهم، عشان نقل بري أوثق، أوضح، وفي الميعاد في مصر والسعودية والإمارات." />
+<meta name="description" content="ROUTEWISE's digital freight platform connects shippers with thousands of vetted carriers for reliable, transparent, on-time trucking across Egypt, Saudi Arabia and the UAE." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
 <style>
+/* ============ ROUTEWISE DESIGN SYSTEM ============ */
 :root{
-  --navy:#161E3C;--navy-mid:#303856;--navy-light:#E7EBF4;
-  --orange:#E15C14;--orange-dark:#BB3600;--orange-light:#FDE8D3;
-  --ink:#161E3C;--slate:#5B637A;--line:#E4E7F0;--white:#FFFFFF;--bg:#FBFBFD;
-  --radius:22px;--radius-sm:14px;--maxw:1200px;
+  --navy:#161E3C;          /* Hero Navy — primary */
+  --navy-mid:#303856;      /* Navy midtone */
+  --navy-light:#E7EBF4;    /* Navy light */
+  --orange:#E15C14;        /* Hero Orange — secondary */
+  --orange-dark:#BB3600;
+  --orange-light:#FDE8D3;
+  --ink:#161E3C;
+  --slate:#5B637A;         /* body text on light */
+  --line:#E4E7F0;
+  --white:#FFFFFF;
+  --bg:#FBFBFD;
+  --radius:22px;
+  --radius-sm:14px;
+  --maxw:1200px;
   --ease:cubic-bezier(.22,.61,.36,1);
   --shadow-sm:0 2px 10px rgba(22,30,60,.06);
   --shadow:0 18px 50px -22px rgba(22,30,60,.30);
@@ -22,40 +34,63 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Noto Kufi Arabic','Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);
-  background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.7;overflow-x:hidden}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;
+}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .container{max-width:var(--maxw);margin:0 auto;padding:0 28px}
 section{position:relative}
-h1,h2,h3,h4{line-height:1.25;font-weight:800}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:var(--orange-dark)}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--orange-dark);
+}
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--orange);border-radius:2px}
 .eyebrow.light{color:var(--orange-light)}
 .section-head{max-width:680px}
-.section-head h2{font-size:clamp(26px,3.4vw,42px);margin:16px 0 14px}
-.section-head p{color:var(--slate);font-size:16.5px}
+.section-head h2{
+  font-size:clamp(28px,3.6vw,46px);margin:16px 0 14px;
+}
+.section-head p{color:var(--slate);font-size:17px}
 .on-dark .section-head p{color:#AEB6CC}
-.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;font-family:inherit;
-  cursor:pointer;padding:15px 26px;border-radius:13px;border:1.6px solid transparent;
-  transition:transform .18s var(--ease),box-shadow .25s var(--ease),background .2s;white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;
+  padding:15px 26px;border-radius:13px;border:1.6px solid transparent;
+  transition:transform .18s var(--ease),box-shadow .25s var(--ease),background .2s;
+  white-space:nowrap;
+}
 .btn:active{transform:translateY(1px)}
 .btn-primary{background:var(--orange);color:#fff;box-shadow:0 12px 26px -10px rgba(225,92,20,.7)}
-.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px)}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(225,92,20,.75)}
 .btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:var(--navy-mid);transform:translateY(-2px)}
 .btn-ghost{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}
 .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.07)}
 .btn-line{background:#fff;border-color:var(--line);color:var(--navy)}
 .btn-line:hover{border-color:var(--navy);transform:translateY(-2px)}
-.arr{display:inline-block;transform:scaleX(-1)}
-.btn:hover .arr{transform:scaleX(-1) translateX(3px)}
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,box-shadow .3s,padding .3s;padding:18px 0}
+.btn .arr{transition:transform .2s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .3s,box-shadow .3s,padding .3s;
+  padding:18px 0;
+}
 .nav.scrolled{background:rgba(251,251,253,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:11px 0}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;color:#fff;transition:color .3s}
 .nav.scrolled .brand{color:var(--navy)}
 .brand .logo{height:25px;width:auto;display:block}
-.brand .logo{height:36px}
 .brand .logo-dark{display:none}
 .nav.scrolled .brand .logo-light{display:none}
 .nav.scrolled .brand .logo-dark{display:block}
@@ -68,65 +103,96 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
 .nav.scrolled .nav-cta .login{color:var(--navy)}
 .nav-cta .login:hover{color:var(--orange)}
 .nav .btn{padding:11px 20px}
-.lang-switch{font-size:13px;font-weight:800;color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:8px 12px;border-radius:9px;transition:.2s;line-height:1;font-family:'Plus Jakarta Sans',sans-serif}
+.lang-switch{font-size:13px;font-weight:800;color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:8px 12px;border-radius:9px;transition:.2s;line-height:1}
 .nav.scrolled .lang-switch{color:var(--navy);border-color:var(--line)}
 .lang-switch:hover{border-color:var(--orange);color:var(--orange)}
 .burger{display:none;width:44px;height:44px;border:none;background:transparent;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
 .burger span{width:22px;height:2.4px;background:#fff;border-radius:2px;transition:.25s}
 .nav.scrolled .burger span{background:var(--navy)}
-.mmenu{position:fixed;inset:0;z-index:99;background:var(--navy);display:flex;flex-direction:column;
-  justify-content:center;gap:8px;padding:40px;transform:translateX(-100%);transition:transform .4s var(--ease)}
+
+/* mobile menu */
+.mmenu{
+  position:fixed;inset:0;z-index:99;background:var(--navy);
+  display:flex;flex-direction:column;justify-content:center;gap:8px;padding:40px;
+  transform:translateX(100%);transition:transform .4s var(--ease);
+}
 .mmenu.open{transform:translateX(0)}
-.mmenu a{font-size:25px;font-weight:800;color:#fff;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mmenu a{font-size:26px;font-weight:800;color:#fff;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mmenu a:last-of-type{border:none}
 .mmenu .btn{margin-top:18px;justify-content:center}
-.hero{background:var(--navy);color:#fff;padding:150px 0 90px;overflow:hidden;position:relative}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--navy);color:#fff;padding:150px 0 90px;overflow:hidden;
+  position:relative;
+}
 .hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hero-bg svg{position:absolute;opacity:.5}
 .hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;
-  background:radial-gradient(circle,rgba(225,92,20,.30),transparent 66%);top:-180px;left:-120px;filter:blur(8px)}
+  background:radial-gradient(circle,rgba(225,92,20,.30),transparent 66%);
+  top:-180px;right:-120px;filter:blur(8px)}
 .hero-inner{position:relative;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(34px,4.8vw,60px);margin:20px 0 22px;line-height:1.22}
-.hero h1 .hl{color:var(--orange);white-space:nowrap}
-.hero p.lead{font-size:clamp(16px,1.5vw,18.5px);color:#C2C9DC;max-width:520px}
+.hero h1{
+  font-size:clamp(38px,5.1vw,66px);margin:20px 0 22px;line-height:1.04;
+}
+.hero h1 .hl{color:var(--orange);position:relative;white-space:nowrap}
+.hero p.lead{font-size:clamp(16px,1.5vw,19px);color:#C2C9DC;max-width:520px}
 .lead-short{display:none}
 .hero-cta{display:flex;gap:14px;margin:32px 0 30px;flex-wrap:wrap}
 .hero-stats{display:flex;gap:30px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(255,255,255,.12)}
-.hero-stats .s b{display:block;font-size:26px;font-weight:800}
+.hero-stats .s b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
 .hero-stats .s span{font-size:13px;color:#9AA3BD;font-weight:600}
 .hero-stats .s span br{display:none}
-.map-panel{position:relative;background:linear-gradient(165deg,#1E274A,#141B34);
-  border:1px solid rgba(255,255,255,.10);border-radius:26px;padding:20px;box-shadow:var(--shadow-lg)}
+
+/* hero map panel */
+.map-panel{
+  position:relative;background:linear-gradient(165deg,#1E274A,#141B34);
+  border:1px solid rgba(255,255,255,.10);border-radius:26px;padding:20px;
+  box-shadow:var(--shadow-lg);
+}
 .map-panel .map-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:0 6px}
-.map-panel .map-top .tag{font-size:12px;font-weight:700;color:#9AA3BD}
+.map-panel .map-top .tag{font-size:12px;font-weight:700;color:#9AA3BD;letter-spacing:.04em}
 .map-panel .live{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#fff}
-.map-panel .live .dot{width:8px;height:8px;border-radius:50%;background:#0D944E;animation:pulse 2s infinite}
+.map-panel .live .dot{width:8px;height:8px;border-radius:50%;background:#0D944E;box-shadow:0 0 0 0 rgba(13,148,78,.6);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(13,148,78,.55)}70%{box-shadow:0 0 0 11px rgba(13,148,78,0)}100%{box-shadow:0 0 0 0 rgba(13,148,78,0)}}
 .map-svg{width:100%;border-radius:16px;display:block;background:#11183040}
-.float-card{position:absolute;background:#fff;color:var(--navy);border-radius:14px;
-  padding:13px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.float-card{
+  position:absolute;background:#fff;color:var(--navy);border-radius:14px;
+  padding:13px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
+}
 .float-card .ic{width:38px;height:38px;border-radius:10px;background:var(--orange-light);
   display:flex;align-items:center;justify-content:center;flex:none}
 .float-card b{font-size:14px;display:block}
 .float-card span{font-size:12px;color:var(--slate);font-weight:600}
-.fc-eta{left:-18px;bottom:78px;animation:floaty 5s ease-in-out infinite}
-.fc-load{right:-22px;top:64px;animation:floaty 5.6s ease-in-out infinite .6s}
+.fc-eta{right:-18px;bottom:78px;animation:floaty 5s ease-in-out infinite}
+.fc-load{left:-22px;top:64px;animation:floaty 5.6s ease-in-out infinite .6s}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- marquee / trust ---------- */
 .trust{background:var(--white);padding:46px 0;border-bottom:1px solid var(--line)}
-.trust p.lbl{text-align:center;font-size:12.5px;font-weight:700;color:var(--slate);margin-bottom:26px}
+.trust p.lbl{text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:26px}
 .marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.marquee-track{display:flex;gap:58px;padding-left:58px;animation:scroll 46s linear infinite;flex:none}
+.marquee-track{display:flex;gap:58px;padding-right:58px;animation:scroll 46s linear infinite;flex:none}
 .trust:hover .marquee-track{animation-play-state:paused}
-@keyframes scroll{to{transform:translateX(50%)}}
-.marquee-track img{height:34px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.62;transition:.3s;flex:none}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee-track img{height:34px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.62;
+  transition:.3s;flex:none}
 .marquee-track img:hover{filter:grayscale(0);opacity:1}
+
+/* ---------- generic section ---------- */
 .sec{padding:96px 0}
 .sec.on-dark{background:var(--navy);color:#fff}
 .sec.tint{background:var(--white)}
 .center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* ---------- bridge ---------- */
 .bridge-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:48px}
-.bridge-card{position:relative;border-radius:var(--radius);padding:38px 36px;overflow:hidden;
-  border:1px solid var(--line);background:#fff;transition:transform .3s var(--ease),box-shadow .3s}
+.bridge-card{
+  position:relative;border-radius:var(--radius);padding:38px 36px;overflow:hidden;
+  border:1px solid var(--line);background:#fff;transition:transform .3s var(--ease),box-shadow .3s;
+}
 .bridge-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
 .bridge-card.dark{background:var(--navy);color:#fff;border-color:transparent}
 .bridge-card .bc-ic{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;
@@ -137,32 +203,42 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
 .bridge-card.dark .bc-sub{color:#AEB6CC}
 .bridge-card ul{list-style:none;margin-bottom:26px}
 .bridge-card li{display:flex;gap:11px;align-items:flex-start;padding:8px 0;font-size:15px;font-weight:500}
-.bridge-card li svg{flex:none;margin-top:5px}
+.bridge-card li svg{flex:none;margin-top:3px}
 .bridge-card .link{font-weight:700;color:var(--orange);display:inline-flex;gap:7px;align-items:center}
 .bridge-card.dark .link{color:var(--orange-light)}
-.bridge-card .watermark{position:absolute;left:-20px;bottom:-26px;opacity:.06;pointer-events:none}
+.bridge-card .watermark{position:absolute;right:-20px;bottom:-26px;opacity:.06;pointer-events:none}
 .bridge-card.dark .watermark{opacity:.13}
+
+/* ---------- value cards ---------- */
 .values{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
-.vcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:30px 28px;
-  transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.vcard{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:30px 28px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;
+}
 .vcard:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
 .vcard .vic{width:50px;height:50px;border-radius:13px;background:var(--navy);
   display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:background .3s}
 .vcard:hover .vic{background:var(--orange)}
 .vcard h3{font-size:19px;margin-bottom:8px}
 .vcard p{font-size:14.5px;color:var(--slate)}
+
+/* ---------- feature rows ---------- */
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:60px}
 .frow:first-of-type{margin-top:50px}
 .frow.flip .ftext{order:2}
-.fnum{font-size:13px;font-weight:800;color:var(--orange)}
-.frow h3{font-size:clamp(21px,2.5vw,29px);margin:12px 0 12px}
+.fnum{font-size:13px;font-weight:800;color:var(--orange);letter-spacing:.1em}
+.frow h3{font-size:clamp(22px,2.6vw,30px);margin:12px 0 12px}
 .frow p{color:var(--slate);font-size:16px;margin-bottom:20px}
 .frow .fchecks{list-style:none;margin-bottom:22px}
 .frow .fchecks li{display:flex;gap:10px;font-size:15px;font-weight:600;padding:5px 0}
-.fshot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
-  background:var(--navy-light);box-shadow:var(--shadow)}
+.fshot{
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  background:var(--navy-light);box-shadow:var(--shadow);
+}
+.fshot img{width:100%;display:block}
 .fshot.framed{padding:14px;background:linear-gradient(160deg,#EEF1F8,#fff)}
 .fshot.framed img{border-radius:12px}
+
 /* ---------- phone mock (carrier app preview) ---------- */
 .phone-wrap{display:flex;justify-content:center;align-items:center;padding:30px 20px}
 .phone{position:relative;width:300px;background:linear-gradient(165deg,#1E274A,#141B34);
@@ -188,28 +264,40 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
 .ft-pay{inset-inline-end:-30px;top:90px;animation:fl 5s ease-in-out infinite}
 .ft-new{inset-inline-start:-34px;bottom:120px;animation:fl 5.6s ease-in-out infinite .5s}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- edge (dark) ---------- */
 .edge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
-.ecard{background:linear-gradient(165deg,#222B4E,#181F3B);border:1px solid rgba(255,255,255,.08);
-  border-radius:var(--radius-sm);padding:32px 28px;transition:transform .3s var(--ease),border-color .3s}
+.ecard{
+  background:linear-gradient(165deg,#222B4E,#181F3B);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius-sm);padding:32px 28px;transition:transform .3s var(--ease),border-color .3s;
+}
 .ecard:hover{transform:translateY(-6px);border-color:rgba(225,92,20,.4)}
 .ecard .eic{width:52px;height:52px;border-radius:13px;background:rgba(225,92,20,.16);
   display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 .ecard h3{font-size:20px;margin-bottom:10px}
 .ecard p{font-size:14.5px;color:#AEB6CC}
+
+/* ---------- stats band ---------- */
 .stats-band{background:var(--navy);padding:96px 0}
-.stats-inner{background:linear-gradient(120deg,var(--orange),var(--orange-dark));
+.stats-inner{
+  background:linear-gradient(120deg,var(--orange),var(--orange-dark));
   border-radius:28px;padding:54px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;
-  box-shadow:0 40px 80px -34px rgba(225,92,20,.6)}
-.stat b{font-size:clamp(32px,4.2vw,50px);font-weight:800;color:#fff;display:block;line-height:1}
+  box-shadow:0 40px 80px -34px rgba(225,92,20,.6);
+}
+.stat b{font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.03em;color:#fff;display:block;line-height:1}
 .stat span{font-size:14px;font-weight:600;color:#FDE8D3;margin-top:8px;display:block}
+
+/* ---------- testimonials ---------- */
 .twrap{margin-top:46px;position:relative}
 .tviewport{overflow:hidden}
 .ttrack{display:flex;transition:transform .5s var(--ease)}
 .tslide{flex:0 0 100%;padding:6px}
-.tcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:44px 48px;box-shadow:var(--shadow-sm)}
-.tcard .quote-mark{font-size:96px;line-height:1;color:var(--orange-light);font-weight:800;height:44px;overflow:hidden;margin-right:-.07em}
-.tcard blockquote{font-size:clamp(17px,1.9vw,22px);font-weight:600;margin:4px 0 26px;color:var(--navy);line-height:1.7}
+.tcard{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:44px 48px;box-shadow:var(--shadow-sm);
+}
+.tcard .quote-mark{font-size:96px;line-height:1;color:var(--orange-light);font-weight:800;height:44px;overflow:hidden;margin-left:-.07em}
+.tcard blockquote{font-size:clamp(18px,2vw,23px);font-weight:600;letter-spacing:-.01em;margin:4px 0 26px;color:var(--navy)}
 .tcard .who{display:flex;align-items:center;gap:14px}
 .tcard .who img{width:50px;height:50px;border-radius:50%;object-fit:cover;background:var(--navy-light)}
 .tcard .who b{font-size:15px;display:block}
@@ -220,18 +308,24 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
 .tdots button.on{background:var(--orange);width:26px;border-radius:5px}
 .tarrows{display:flex;gap:10px}
 .tarrows button{width:46px;height:46px;border-radius:50%;border:1.6px solid var(--line);
-  background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;color:var(--navy);font-size:18px}
+  background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;color:var(--navy)}
 .tarrows button:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+
+/* ---------- press ---------- */
 .press-marquee{display:flex;overflow:hidden;margin-top:40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.press-track{display:flex;gap:18px;padding-left:18px;animation:scroll 40s linear infinite;flex:none}
+.press-track{display:flex;gap:18px;padding-right:18px;animation:scroll 40s linear infinite;flex:none}
 .press-marquee:hover .press-track{animation-play-state:paused}
 .pchip{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px 38px;display:flex;align-items:center;justify-content:center;min-width:210px;flex:none;transition:.25s}
 .pchip:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
 .pchip img{height:26px;width:auto;filter:grayscale(1);opacity:.7;transition:.25s}
 .pchip:hover img{filter:grayscale(0);opacity:1}
+
+/* ---------- coverage ---------- */
 .cov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
-.covcard{background:linear-gradient(165deg,#222B4E,#181F3B);border:1px solid rgba(255,255,255,.08);
-  border-radius:var(--radius-sm);padding:30px 28px;transition:.3s var(--ease)}
+.covcard{
+  background:linear-gradient(165deg,#222B4E,#181F3B);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius-sm);padding:30px 28px;transition:.3s var(--ease);
+}
 .covcard:hover{transform:translateY(-6px);border-color:rgba(225,92,20,.4)}
 .covcard .flagrow{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .covcard .flag{font-size:32px;line-height:1;flex:none}
@@ -239,13 +333,20 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
 .covcard .cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .covcard .cities span{font-size:12.5px;font-weight:600;color:#C2C9DC;background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.09);padding:5px 11px;border-radius:20px}
+
+/* ---------- CTA ---------- */
 .cta{padding:96px 0 100px;background:var(--bg)}
-.cta-inner{position:relative;background:var(--navy);border-radius:30px;padding:72px 60px;text-align:center;overflow:hidden}
+.cta-inner{
+  position:relative;background:var(--navy);border-radius:30px;padding:72px 60px;
+  text-align:center;overflow:hidden;
+}
 .cta-inner .glow{position:absolute;width:480px;height:480px;border-radius:50%;
   background:radial-gradient(circle,rgba(225,92,20,.34),transparent 65%);bottom:-260px;left:50%;transform:translateX(-50%)}
-.cta-inner h2{font-size:clamp(26px,3.6vw,42px);color:#fff;position:relative;margin-bottom:14px}
-.cta-inner p{color:#AEB6CC;font-size:16.5px;max-width:540px;margin:0 auto 30px;position:relative}
+.cta-inner h2{font-size:clamp(28px,3.8vw,46px);color:#fff;position:relative;margin-bottom:14px}
+.cta-inner p{color:#AEB6CC;font-size:17px;max-width:520px;margin:0 auto 30px;position:relative}
 .cta-inner .hero-cta{justify-content:center;position:relative}
+
+/* ---------- footer ---------- */
 .footer{background:#10162C;color:#fff;padding:74px 0 30px}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
 .footer .brand{margin-bottom:18px;color:#fff}
@@ -255,7 +356,7 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
 .foot-apps a{border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:9px 14px;
   font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px;transition:.2s;color:#C2C9DC}
 .foot-apps a:hover{border-color:var(--orange);color:#fff}
-.footer h5{font-size:13px;color:#fff;margin-bottom:16px;font-weight:700}
+.footer h5{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:16px;font-weight:700}
 .footer ul{list-style:none}
 .footer ul li{margin-bottom:10px}
 .footer ul a{color:#9AA3BD;font-size:14.5px;transition:.2s}
@@ -267,20 +368,23 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
 .foot-social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
   display:flex;align-items:center;justify-content:center;transition:.2s}
 .foot-social a:hover{background:var(--orange);border-color:var(--orange)}
+
+/* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
 .reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
-/* quote modal & form */
+
+/* ---------- quote modal & form ---------- */
 .qmodal{position:fixed;inset:0;z-index:200;background:rgba(13,18,36,.62);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .qmodal.open{opacity:1;visibility:visible}
 .qmodal-card{background:#fff;border-radius:24px;width:100%;max-width:660px;max-height:92vh;overflow:auto;padding:38px 40px;position:relative;box-shadow:var(--shadow-lg);transform:translateY(18px) scale(.98);transition:transform .35s var(--ease)}
 .qmodal.open .qmodal-card{transform:none}
-.qmodal-x{position:absolute;top:16px;left:18px;width:38px;height:38px;border-radius:50%;border:none;background:var(--navy-light);color:var(--navy);font-size:21px;cursor:pointer;line-height:1;transition:.2s}
+.qmodal-x{position:absolute;top:16px;right:18px;width:38px;height:38px;border-radius:50%;border:none;background:var(--navy-light);color:var(--navy);font-size:21px;cursor:pointer;line-height:1;transition:.2s}
 .qmodal-x:hover{background:var(--navy);color:#fff}
-.qmodal-head{margin-bottom:22px}
-.qmodal-head h3{font-size:24px;margin:12px 0 6px}
+.qmodal-head h3{font-size:25px;margin:12px 0 6px}
 .qmodal-head p{color:var(--slate);font-size:14.5px}
+.qmodal-head{margin-bottom:22px}
 .qseg{display:flex;gap:6px;background:var(--navy-light);padding:5px;border-radius:13px;margin-bottom:20px}
 .qseg-btn{flex:1;border:none;background:transparent;font-family:inherit;font-weight:700;font-size:13.5px;padding:11px 8px;border-radius:9px;cursor:pointer;color:var(--slate);transition:.2s}
 .qseg-btn.on{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
@@ -297,11 +401,14 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
 .qnote b{color:var(--navy)}
 .qsuccess{text-align:center;padding:26px 8px}
 .qsuccess .qs-ic{width:64px;height:64px;border-radius:50%;background:#D5EBE0;margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
-.qsuccess h3{font-size:22px;margin-bottom:8px}
-.qsuccess p{color:var(--slate);font-size:14.5px;max-width:400px;margin:0 auto}
+.qsuccess h3{font-size:23px;margin-bottom:8px}
+.qsuccess p{color:var(--slate);font-size:14.5px;max-width:380px;margin:0 auto}
 @media(max-width:560px){.qrow{grid-template-columns:1fr}.qmodal{padding:0;align-items:flex-end}.qmodal-card{padding:32px 22px;border-radius:22px 22px 0 0;max-height:94vh}}
+
+/* ---------- responsive ---------- */
 @media(max-width:980px){
-  .hero-inner,.bridge-grid,.values,.frow,.frow.flip .ftext,.edge-grid,.cov-grid,.foot-grid{grid-template-columns:1fr}
+  .hero-inner,.bridge-grid,.values,.frow,.frow.flip .ftext,.edge-grid,.cov-grid,.foot-grid{
+    grid-template-columns:1fr}
   .frow.flip .ftext{order:0}
   .values,.edge-grid,.cov-grid{grid-template-columns:1fr 1fr}
   .stats-inner{grid-template-columns:1fr 1fr;gap:36px 24px;padding:42px 32px}
@@ -409,42 +516,44 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
 </head>
 <body>
 
+<!-- ================= NAV ================= -->
 <nav class="nav" id="nav">
   <div class="container nav-inner">
-    <a href="index-ar.html" class="brand" aria-label="ROUTEWISE — الرئيسية">
-      <img class="logo logo-light" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20150%2036%22%3E%3Cg%20transform%3D%22translate%28116%2C3%29%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M8%2022C8%2014%2013%2015%2015%2015S22%2016%2022%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2222%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%228%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22108%22%20y%3D%2227%22%20text-anchor%3D%22end%22%20font-family%3D%22Noto%20Kufi%20Arabic%2CTahoma%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2222%22%20textLength%3D%22100%22%20lengthAdjust%3D%22spacingAndGlyphs%22%20fill%3D%22%23FFFFFF%22%3E%D8%B1%D9%88%D8%AA%20%3Ctspan%20fill%3D%22%23E15C14%22%3E%D9%88%D8%A7%D9%8A%D8%B2%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ROUTEWISE" /><img class="logo logo-dark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20150%2036%22%3E%3Cg%20transform%3D%22translate%28116%2C3%29%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M8%2022C8%2014%2013%2015%2015%2015S22%2016%2022%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2222%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%228%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22108%22%20y%3D%2227%22%20text-anchor%3D%22end%22%20font-family%3D%22Noto%20Kufi%20Arabic%2CTahoma%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2222%22%20textLength%3D%22100%22%20lengthAdjust%3D%22spacingAndGlyphs%22%20fill%3D%22%23161E3C%22%3E%D8%B1%D9%88%D8%AA%20%3Ctspan%20fill%3D%22%23E15C14%22%3E%D9%88%D8%A7%D9%8A%D8%B2%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ROUTEWISE" />
+    <a href="index.html" class="brand" aria-label="ROUTEWISE — home">
+      <img class="logo logo-light" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20196%2036%22%3E%3Cg%20transform%3D%22translate%282%2C3%29%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M8%2022C8%2014%2013%2015%2015%2015S22%2016%2022%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2222%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%228%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2242%22%20y%3D%2226%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2223%22%20textLength%3D%22150%22%20lengthAdjust%3D%22spacingAndGlyphs%22%20fill%3D%22%23FFFFFF%22%3EROUTE%3Ctspan%20fill%3D%22%23E15C14%22%3EWISE%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ROUTEWISE" /><img class="logo logo-dark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20196%2036%22%3E%3Cg%20transform%3D%22translate%282%2C3%29%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M8%2022C8%2014%2013%2015%2015%2015S22%2016%2022%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2222%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%228%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2242%22%20y%3D%2226%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2223%22%20textLength%3D%22150%22%20lengthAdjust%3D%22spacingAndGlyphs%22%20fill%3D%22%23161E3C%22%3EROUTE%3Ctspan%20fill%3D%22%23E15C14%22%3EWISE%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ROUTEWISE" />
     </a>
     <div class="nav-links">
-      <a href="shippers-ar.html">للشاحنين</a>
-      <a href="carriers-ar.html">للناقلين</a>
-      <a href="#why">ليه ROUTEWISE</a>
-      <a href="#platform">المنصة</a>
-      <a href="#press">الصحافة</a>
-      <a href="esg-ar.html">الاستدامة</a>
+      <a href="shippers.html">For Shippers</a>
+      <a href="carriers.html">For Carriers</a>
+      <a href="#why">Why ROUTEWISE</a>
+      <a href="#platform">Platform</a>
+      <a href="#press">Press</a>
+      <a href="esg.html">ESG</a>
     </div>
     <div class="nav-cta">
-      <a href="index.html" class="lang-switch">EN</a>
-      <a href="#" class="btn btn-primary js-quote">اطلب عرض سعر <span class="arr">→</span></a>
-      <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+      <a href="index-ar.html" class="lang-switch">عربي</a>
+      <a href="#" class="btn btn-primary js-quote">Request a Quote <span class="arr">→</span></a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
 
 <div class="mmenu" id="mmenu">
-  <a href="shippers-ar.html">للشاحنين</a>
-  <a href="carriers-ar.html">للناقلين</a>
-  <a href="#why">ليه ROUTEWISE</a>
-  <a href="#platform">المنصة</a>
-  <a href="#press">الصحافة</a>
-  <a href="esg-ar.html">الاستدامة</a>
-  <a href="index.html">English</a>
-  <a href="#" class="btn btn-primary js-quote">اطلب عرض سعر →</a>
+  <a href="shippers.html">For Shippers</a>
+  <a href="carriers.html">For Carriers</a>
+  <a href="#why">Why ROUTEWISE</a>
+  <a href="#platform">Platform</a>
+  <a href="#press">Press</a>
+  <a href="esg.html">ESG</a>
+  <a href="index-ar.html">العربية</a>
+  <a href="#" class="btn btn-primary js-quote">Request a Quote →</a>
 </div>
 
+<!-- ================= HERO ================= -->
 <header class="hero">
   <div class="hero-bg">
     <div class="hero-glow"></div>
-    <svg width="900" height="520" viewBox="0 0 900 520" style="right:-60px;bottom:-40px" fill="none">
+    <svg width="900" height="520" viewBox="0 0 900 520" style="left:-60px;bottom:-40px" fill="none">
       <path d="M-20 460C160 460 200 250 420 250S720 110 960 110" stroke="#303856" stroke-width="2"/>
       <path d="M-20 520C220 520 260 330 500 330S760 200 980 200" stroke="#303856" stroke-width="2"/>
       <path d="M-20 400C120 400 170 170 360 170S620 60 900 60" stroke="#2A335A" stroke-width="2" stroke-dasharray="3 9"/>
@@ -452,151 +561,177 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
   </div>
   <div class="container hero-inner">
     <div class="hero-copy">
-      <span class="eyebrow light">منصة رقمية للشحن</span>
-      <h1>النقل البري، <span class="hl">أعدنا ابتكاره</span> للمنطقة.</h1>
-      <p class="lead"><span class="lead-full">ROUTEWISE بتوصّلك بآلاف الناقلين اللي تقدر تعتمد عليهم — عشان شحناتك تتحرك بثقة، ووضوح، وفي الميعاد في مصر والسعودية والإمارات. منصة واحدة، رؤية كاملة، ومن غير وجع دماغ.</span><span class="lead-short">ROUTEWISE بتوصّلك بآلاف الناقلين اللي تقدر تعتمد عليهم — شحناتك تتحرك بثقة وفي الميعاد في مصر والسعودية والإمارات.</span></p>
+      <span class="eyebrow light">Digital Freight Platform</span>
+      <h1>Trucking, <span class="hl">reinvented</span> for the region.</h1>
+      <p class="lead"><span class="lead-full">ROUTEWISE connects shippers with thousands of vetted carriers — for reliable, transparent, on-time moves across Egypt, Saudi Arabia and the UAE. One platform, full visibility, zero hassle.</span><span class="lead-short">ROUTEWISE connects shippers with thousands of vetted carriers for reliable, on-time moves across Egypt, Saudi Arabia and the UAE.</span></p>
       <div class="hero-cta">
-        <a href="#" class="btn btn-primary js-quote">اطلب عرض سعر <span class="arr">→</span></a>
-        <a href="carriers-ar.html" class="btn btn-ghost">انضم كناقل</a>
+        <a href="#" class="btn btn-primary js-quote">Request a quote <span class="arr">→</span></a>
+        <a href="carriers.html" class="btn btn-ghost">Become a carrier</a>
       </div>
       <div class="hero-stats">
-        <div class="s"><b data-count="30000" data-suffix="+">0</b><span>ناقل على الشبكة</span></div>
-        <div class="s"><b data-count="1000" data-suffix="+">0</b><span>شاحن من أكبر الشركات</span></div>
-        <div class="s"><b>3</b><span>دول، منصة واحدة</span></div>
+        <div class="s"><b data-count="30000" data-suffix="+">0</b><span>Carriers on the network</span></div>
+        <div class="s"><b data-count="1000" data-suffix="+">0</b><span>Enterprise shippers</span></div>
+        <div class="s"><b>3</b><span>Countries, 1 platform</span></div>
       </div>
     </div>
+
     <div class="map-panel reveal d1">
       <div class="map-top">
-        <span class="tag">شحنة مباشرة &nbsp;·&nbsp; TR-4821</span>
-        <span class="live"><span class="dot"></span>في الطريق</span>
+        <span class="tag">LIVE LOAD &nbsp;·&nbsp; TR-4821</span>
+        <span class="live"><span class="dot"></span>In transit</span>
       </div>
       <svg class="map-svg" viewBox="0 0 480 300" fill="none">
-        <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M40 0H0V40" stroke="#2A335A" stroke-width="1" fill="none"/></pattern></defs>
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" stroke="#2A335A" stroke-width="1" fill="none"/>
+          </pattern>
+        </defs>
         <rect width="480" height="300" fill="url(#grid)"/>
         <path d="M30 60H300M120 0V300M360 30V270M30 200H450M210 110H470" stroke="#3A436B" stroke-width="3" opacity=".55"/>
-        <path d="M58 240C150 240 150 110 250 110S400 170 446 70" stroke="#E15C14" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 13"/>
+        <path id="route" d="M58 240C150 240 150 110 250 110S400 170 446 70" stroke="#E15C14" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 13"/>
         <path d="M58 240C150 240 150 110 250 110" stroke="#E15C14" stroke-width="4.5" stroke-linecap="round"/>
         <circle cx="58" cy="240" r="9" fill="#fff"/><circle cx="58" cy="240" r="4" fill="#161E3C"/>
-        <g><circle cx="446" cy="70" r="13" fill="#E15C14"/><path d="M446 63v9M441 70h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
-        <g><rect x="-13" y="-9" width="26" height="18" rx="4" fill="#fff"/><rect x="6" y="-6" width="10" height="12" rx="3" fill="#161E3C"/>
-          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" path="M58 240C150 240 150 110 250 110S400 170 446 70"/></g>
+        <g>
+          <circle cx="446" cy="70" r="13" fill="#E15C14"/>
+          <path d="M446 63v9M441 70h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <g>
+          <rect x="-13" y="-9" width="26" height="18" rx="4" fill="#fff"/>
+          <rect x="6" y="-6" width="10" height="12" rx="3" fill="#161E3C"/>
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" path="M58 240C150 240 150 110 250 110S400 170 446 70"/>
+        </g>
       </svg>
       <div class="float-card fc-eta">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#E15C14" stroke-width="2"/><path d="M12 7v5l3 3" stroke="#E15C14" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div><b>الوصول خلال ساعة و50 د</b><span>في الميعاد · موثوقية 98%</span></div>
+        <div class="ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#E15C14" stroke-width="2"/><path d="M12 7v5l3 3" stroke="#E15C14" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div><b>ETA 1h 50m</b><span>On-time · 98% reliability</span></div>
       </div>
       <div class="float-card fc-load">
-        <div class="ic" style="background:#D5EBE0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#0D944E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><b>الحجز اتأكد</b><span>القاهرة ← الإسكندرية</span></div>
+        <div class="ic" style="background:#D5EBE0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#0D944E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div><b>Load booked</b><span>Cairo → Alexandria</span></div>
       </div>
     </div>
   </div>
 </header>
 
+<!-- ================= TRUST ================= -->
 <section class="trust">
-  <div class="container"><p class="lbl">بتثق فينا أكبر الشركات في المنطقة</p></div>
-  <div class="marquee"><div class="marquee-track" id="mtrack"></div></div>
+  <div class="container">
+    <p class="lbl">Trusted by the region's leading shippers</p>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track" id="mtrack"></div>
+  </div>
 </section>
 
+<!-- ================= VALUES (Why ROUTEWISE) ================= -->
 <section class="sec tint" id="why">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">ليه ROUTEWISE</span>
-      <h2>4 أسباب تخلّي المنطقة تتحرك معانا.</h2>
-      <p>الموثوقية والجودة والوضوح مش مجرد مزايا — دي طريقتنا في إدارة كل شحنة.</p>
+      <span class="eyebrow">Why ROUTEWISE</span>
+      <h2>Four reasons the region keeps moving with us.</h2>
+      <p>Reliability, quality and transparency aren't features — they're how we run every single load.</p>
     </div>
     <div class="values" id="values"></div>
   </div>
 </section>
 
+<!-- ================= PLATFORM ================= -->
 <section class="sec" id="platform">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">المنصة</span>
-      <h2>تحكّم كامل في كل شحنة، من أولها لآخرها.</h2>
-      <p>من إنشاء الشحنة ومطابقة الناقل، لحد التحميل والتتبّع والدفع — منصة ROUTEWISE بتشيل الاحتكاكات اللي بتبطّأ النقل البري.</p>
+      <span class="eyebrow">The platform</span>
+      <h2>Total control of every load, end to end.</h2>
+      <p>From load creation to carrier matching, pick-up, tracking and payment — ROUTEWISE's platform removes the friction that slows trucking down across the region.</p>
     </div>
 
     <div class="frow reveal">
       <div class="ftext">
-        <span class="fnum">01 — الحجز</span>
-        <h3>احجز شحنة في دقايق</h3>
-        <p>اعرف الأسعار واحجز شحنتك — نقل بين المدن، نقل موانئ، تأجير مباشر، أو شاحنات متخصصة — من غير لف كتير ولا أوراق. ضيف بيانات التحميل والتسليم ومتطلبات الشاحنة بسهولة.</p>
+        <span class="fnum">01 — BOOK</span>
+        <h3>Book a load in minutes</h3>
+        <p>Get instant quotes and book your load — intercity haulage, port runs, direct rentals or specialised trucks — without endless calls or paperwork. Add pick-up, drop-off and truck requirements in one simple flow.</p>
         <ul class="fchecks">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>تسعير فوري وواضح</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>تأجير مباشر وشاحنات متخصصة</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Instant, transparent pricing</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Direct rentals & specialised trucks</li>
         </ul>
-        <a href="shippers-ar.html" class="btn btn-line">اعرف أكتر <span class="arr">→</span></a>
+        <a href="shippers.html" class="btn btn-line">Learn more <span class="arr">→</span></a>
       </div>
-      <div class="fshot framed"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20420%22%20font-family%3D%22Noto%20Kufi%20Arabic%2CTahoma%2CArial%2Csans-serif%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23EEF1F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22sh%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22130%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%228%22%20stdDeviation%3D%229%22%20flood-color%3D%22%23161E3C%22%20flood-opacity%3D%22.14%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate%28600%2C0%29%20scale%28-1%2C1%29%22%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2226%22%20width%3D%22540%22%20height%3D%22368%22%20rx%3D%2222%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%22446%22%20y%3D%2248%22%20width%3D%2298%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23FDE8D3%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%2290%22%20width%3D%22230%22%20height%3D%2256%22%20rx%3D%2213%22%20fill%3D%22%23F4F6FB%22%20stroke%3D%22%23E4E7F0%22%2F%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%22124%22%20r%3D%226%22%20fill%3D%22%23E15C14%22%2F%3E%3Crect%20x%3D%22314%22%20y%3D%2290%22%20width%3D%22230%22%20height%3D%2256%22%20rx%3D%2213%22%20fill%3D%22%23F4F6FB%22%20stroke%3D%22%23E4E7F0%22%2F%3E%3Ccircle%20cx%3D%22334%22%20cy%3D%22124%22%20r%3D%226%22%20fill%3D%22%23161E3C%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22186%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23E15C14%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22162%22%20y%3D%22186%22%20width%3D%2286%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E4E7F0%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22258%22%20y%3D%22186%22%20width%3D%2286%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E4E7F0%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22354%22%20y%3D%22186%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E4E7F0%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22238%22%20width%3D%22488%22%20height%3D%2296%22%20rx%3D%2218%22%20fill%3D%22%23161E3C%22%2F%3E%3CclipPath%20id%3D%22pc%22%3E%3Crect%20x%3D%2256%22%20y%3D%22238%22%20width%3D%22488%22%20height%3D%2296%22%20rx%3D%2218%22%2F%3E%3C%2FclipPath%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22262%22%20r%3D%2260%22%20fill%3D%22%23E15C14%22%20opacity%3D%22.16%22%20clip-path%3D%22url%28%23pc%29%22%2F%3E%3Crect%20x%3D%22396%22%20y%3D%22256%22%20width%3D%22130%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22%230D944E%22%20opacity%3D%22.22%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22346%22%20width%3D%22488%22%20height%3D%2236%22%20rx%3D%2212%22%20fill%3D%22%23E15C14%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%221%3B.86%3B1%22%20dur%3D%222.4s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Frect%3E%3C%2Fg%3E%3Ctext%20x%3D%22544%22%20y%3D%2266%22%20font-size%3D%2218%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E%D8%AD%D9%85%D9%88%D9%84%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%3C%2Ftext%3E%3Ctext%20x%3D%22105%22%20y%3D%2266%22%20font-size%3D%2211%22%20fill%3D%22%23BB3600%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%201%20%D9%85%D9%86%203%3C%2Ftext%3E%3Ctext%20x%3D%22506%22%20y%3D%22110%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22end%22%20%3E%D8%A7%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%22506%22%20y%3D%22132%22%20font-size%3D%2214.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22end%22%20%3E%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%D8%8C%20%D9%85%D8%B5%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%22248%22%20y%3D%22110%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22end%22%20%3E%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3C%2Ftext%3E%3Ctext%20x%3D%22248%22%20y%3D%22132%22%20font-size%3D%2214.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22end%22%20%3E%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9%D8%8C%20%D9%85%D8%B5%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%22544%22%20y%3D%22176%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22end%22%20%3E%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%B4%D8%A7%D8%AD%D9%86%D8%A9%3C%2Ftext%3E%3Ctext%20x%3D%22496.0%22%20y%3D%22209%22%20font-size%3D%2212.5%22%20fill%3D%22%23fff%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D9%85%D8%B3%D8%B7%D9%91%D8%AD%D8%A9%3C%2Ftext%3E%3Ctext%20x%3D%22395.0%22%20y%3D%22209%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D8%AC%D8%A7%D9%85%D8%A8%D9%88%3C%2Ftext%3E%3Ctext%20x%3D%22299.0%22%20y%3D%22209%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D9%85%D8%A8%D8%B1%D9%91%D8%AF%D8%A9%3C%2Ftext%3E%3Ctext%20x%3D%22198.0%22%20y%3D%22209%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%22520%22%20y%3D%22266%22%20font-size%3D%2212%22%20fill%3D%22%239AA3BD%22%20font-weight%3D%22600%22%20text-anchor%3D%22end%22%20%3E%D8%B3%D8%B9%D8%B1%20%D9%81%D9%88%D8%B1%D9%8A%3C%2Ftext%3E%3Ctext%20x%3D%22520%22%20y%3D%22308%22%20font-size%3D%2232%22%20fill%3D%22%23fff%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E4%2C200%20%D8%AC.%D9%85%3C%2Ftext%3E%3Ctext%20x%3D%22139%22%20y%3D%22272%22%20font-size%3D%2211.5%22%20fill%3D%22%235FD39B%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E%D8%A3%D9%81%D8%B6%D9%84%20%D8%B3%D8%B9%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22306%22%20font-size%3D%2212%22%20fill%3D%22%23C2C9DC%22%20font-weight%3D%22600%22%20text-anchor%3D%22start%22%20%3E220%20%D9%83%D9%85%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22324%22%20font-size%3D%2212%22%20fill%3D%22%23C2C9DC%22%20font-weight%3D%22600%22%20text-anchor%3D%22start%22%20%3E%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84%203%D8%B3%2030%D8%AF%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22369%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E%D8%A7%D8%AD%D8%AC%D8%B2%20%D8%A7%D9%84%D8%AD%D9%85%D9%88%D9%84%D8%A9%20%20%E2%86%90%3C%2Ftext%3E%3C%2Fsvg%3E" alt="إنشاء الشحنات بسهولة" loading="lazy"/></div>
+      <div class="fshot framed"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20420%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23EEF1F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22sh%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22130%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%228%22%20stdDeviation%3D%229%22%20flood-color%3D%22%23161E3C%22%20flood-opacity%3D%22.14%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2226%22%20width%3D%22540%22%20height%3D%22368%22%20rx%3D%2222%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%22446%22%20y%3D%2248%22%20width%3D%2298%22%20height%3D%2226%22%20rx%3D%2213%22%20fill%3D%22%23FDE8D3%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%2290%22%20width%3D%22230%22%20height%3D%2256%22%20rx%3D%2213%22%20fill%3D%22%23F4F6FB%22%20stroke%3D%22%23E4E7F0%22%2F%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%22124%22%20r%3D%226%22%20fill%3D%22%23E15C14%22%2F%3E%3Crect%20x%3D%22314%22%20y%3D%2290%22%20width%3D%22230%22%20height%3D%2256%22%20rx%3D%2213%22%20fill%3D%22%23F4F6FB%22%20stroke%3D%22%23E4E7F0%22%2F%3E%3Ccircle%20cx%3D%22334%22%20cy%3D%22124%22%20r%3D%226%22%20fill%3D%22%23161E3C%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22186%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23E15C14%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22162%22%20y%3D%22186%22%20width%3D%2286%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E4E7F0%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22258%22%20y%3D%22186%22%20width%3D%2286%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E4E7F0%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22354%22%20y%3D%22186%22%20width%3D%2296%22%20height%3D%2236%22%20rx%3D%2211%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E4E7F0%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22238%22%20width%3D%22488%22%20height%3D%2296%22%20rx%3D%2218%22%20fill%3D%22%23161E3C%22%2F%3E%3CclipPath%20id%3D%22pc%22%3E%3Crect%20x%3D%2256%22%20y%3D%22238%22%20width%3D%22488%22%20height%3D%2296%22%20rx%3D%2218%22%2F%3E%3C%2FclipPath%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22262%22%20r%3D%2260%22%20fill%3D%22%23E15C14%22%20opacity%3D%22.16%22%20clip-path%3D%22url%28%23pc%29%22%2F%3E%3Crect%20x%3D%22396%22%20y%3D%22256%22%20width%3D%22130%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22%230D944E%22%20opacity%3D%22.22%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22346%22%20width%3D%22488%22%20height%3D%2236%22%20rx%3D%2212%22%20fill%3D%22%23E15C14%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%221%3B.86%3B1%22%20dur%3D%222.4s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Frect%3E%3Ctext%20x%3D%2256%22%20y%3D%2266%22%20font-size%3D%2218%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3ENew%20load%3C%2Ftext%3E%3Ctext%20x%3D%22495%22%20y%3D%2266%22%20font-size%3D%2211%22%20fill%3D%22%23BB3600%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3EStep%201%20of%203%3C%2Ftext%3E%3Ctext%20x%3D%2294%22%20y%3D%22110%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22start%22%20%3EPick-up%3C%2Ftext%3E%3Ctext%20x%3D%2294%22%20y%3D%22132%22%20font-size%3D%2214.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22start%22%20%3ECairo%2C%20EG%3C%2Ftext%3E%3Ctext%20x%3D%22352%22%20y%3D%22110%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22start%22%20%3EDrop-off%3C%2Ftext%3E%3Ctext%20x%3D%22352%22%20y%3D%22132%22%20font-size%3D%2214.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22start%22%20%3EAlexandria%2C%20EG%3C%2Ftext%3E%3Ctext%20x%3D%2256%22%20y%3D%22176%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22start%22%20%3ETruck%20type%3C%2Ftext%3E%3Ctext%20x%3D%22104.0%22%20y%3D%22209%22%20font-size%3D%2212.5%22%20fill%3D%22%23fff%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3EFlatbed%3C%2Ftext%3E%3Ctext%20x%3D%22205.0%22%20y%3D%22209%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3EJumbo%3C%2Ftext%3E%3Ctext%20x%3D%22301.0%22%20y%3D%22209%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3EReefer%3C%2Ftext%3E%3Ctext%20x%3D%22402.0%22%20y%3D%22209%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3ECurtain%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22266%22%20font-size%3D%2212%22%20fill%3D%22%239AA3BD%22%20font-weight%3D%22600%22%20text-anchor%3D%22start%22%20%3EInstant%20quote%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22308%22%20font-size%3D%2232%22%20fill%3D%22%23fff%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3EEGP%204%2C200%3C%2Ftext%3E%3Ctext%20x%3D%22461%22%20y%3D%22272%22%20font-size%3D%2211.5%22%20fill%3D%22%235FD39B%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3EBest%20price%3C%2Ftext%3E%3Ctext%20x%3D%22520%22%20y%3D%22306%22%20font-size%3D%2212%22%20fill%3D%22%23C2C9DC%22%20font-weight%3D%22600%22%20text-anchor%3D%22end%22%20%3E220%20km%3C%2Ftext%3E%3Ctext%20x%3D%22520%22%20y%3D%22324%22%20font-size%3D%2212%22%20fill%3D%22%23C2C9DC%22%20font-weight%3D%22600%22%20text-anchor%3D%22end%22%20%3EETA%203h%2030m%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22369%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3EBook%20this%20load%20%20%E2%86%92%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Creating loads simplified" loading="lazy"/></div>
     </div>
 
     <div class="frow flip reveal">
       <div class="ftext">
-        <span class="fnum">02 — التتبّع</span>
-        <h3>رؤية مباشرة لكل شحنة</h3>
-        <p>شوف شحنتك أول بأول من خلال تتبّع GPS مباشر، مع تنبيهات مخصصة تخلّيك عارف كل مرحلة من التحميل لحد إثبات تسليم إلكتروني.</p>
+        <span class="fnum">02 — TRACK</span>
+        <h3>Live visibility on every shipment</h3>
+        <p>Real-time GPS tracking with milestone alerts from pickup to proof of delivery — so you and your team always know where every load is, without chasing the driver.</p>
         <ul class="fchecks">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>تتبّع لحظي عبر GPS</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>تنبيهات مخصصة في كل مرحلة</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Real-time GPS tracking</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Milestone alerts & ePOD</li>
         </ul>
-        <a href="shippers-ar.html" class="btn btn-line">اعرف أكتر <span class="arr">→</span></a>
+        <a href="shippers.html" class="btn btn-line">Learn more <span class="arr">→</span></a>
       </div>
-      <div class="fshot framed"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20420%22%20font-family%3D%22Noto%20Kufi%20Arabic%2CTahoma%2CArial%2Csans-serif%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23EEF1F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22g%22%20width%3D%2240%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M40%200H0V40%22%20stroke%3D%22%232A335A%22%20fill%3D%22none%22%2F%3E%3C%2Fpattern%3E%3CclipPath%20id%3D%22cp%22%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20rx%3D%220%22%2F%3E%3C%2FclipPath%3E%3ClinearGradient%20id%3D%22mp%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231E274A%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23141B34%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22sh%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22130%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%228%22%20stdDeviation%3D%229%22%20flood-color%3D%22%23161E3C%22%20flood-opacity%3D%22.14%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate%28600%2C0%29%20scale%28-1%2C1%29%22%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20fill%3D%22url%28%23mp%29%22%2F%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M20%2090H330M130%200V280M380%2020V300M20%20200H590M240%2060H600%22%20stroke%3D%22%233A436B%22%20stroke-width%3D%223%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M60%20236%20C170%20236%20170%20130%20300%20130%20S%20470%20176%20540%2078%22%20fill%3D%22none%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%221%2013%22%2F%3E%3Cpath%20d%3D%22M60%20236%20C170%20236%20170%20130%20300%20130%22%20fill%3D%22none%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22260%22%20stroke-dashoffset%3D%22260%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20from%3D%22260%22%20to%3D%220%22%20dur%3D%221.8s%22%20fill%3D%22freeze%22%2F%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22236%22%20r%3D%2210%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22236%22%20r%3D%224.5%22%20fill%3D%22%23161E3C%22%2F%3E%3Ccircle%20cx%3D%22540%22%20cy%3D%2278%22%20r%3D%2215%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M540%2070v10M535%2075h10%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22540%22%20cy%3D%2278%22%20r%3D%2215%22%20fill%3D%22none%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%222%22%3E%3Canimate%20attributeName%3D%22r%22%20values%3D%2215%3B30%22%20dur%3D%222s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.7%3B0%22%20dur%3D%222s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fcircle%3E%3Cg%3E%3Crect%20x%3D%22-15%22%20y%3D%22-10%22%20width%3D%2230%22%20height%3D%2220%22%20rx%3D%225%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%22-7%22%20width%3D%2211%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%23161E3C%22%2F%3E%3CanimateMotion%20dur%3D%227s%22%20repeatCount%3D%22indefinite%22%20rotate%3D%22auto%22%20path%3D%22M60%20236%20C170%20236%20170%20130%20300%20130%20S%20470%20176%20540%2078%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22226%22%20height%3D%2268%22%20rx%3D%2216%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%2249%22%20r%3D%225%22%20fill%3D%22%230D944E%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%221%3B.3%3B1%22%20dur%3D%221.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fcircle%3E%3Crect%20x%3D%2224%22%20y%3D%22288%22%20width%3D%22552%22%20height%3D%22110%22%20rx%3D%2220%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Cline%20x1%3D%2276%22%20y1%3D%22330%22%20x2%3D%22420%22%20y2%3D%22330%22%20stroke%3D%22%23E4E7F0%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2276%22%20y1%3D%22330%22%20x2%3D%22248%22%20y2%3D%22330%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22172%22%20stroke-dashoffset%3D%22172%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20from%3D%22172%22%20to%3D%220%22%20dur%3D%221.6s%22%20fill%3D%22freeze%22%2F%3E%3C%2Fline%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%22330%22%20r%3D%229%22%20fill%3D%22%23E15C14%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%22248%22%20cy%3D%22330%22%20r%3D%229%22%20fill%3D%22%23E15C14%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22330%22%20r%3D%229%22%20fill%3D%22%23fff%22%20stroke%3D%22%23C9D1E8%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22462%22%20y1%3D%22308%22%20x2%3D%22462%22%20y2%3D%22378%22%20stroke%3D%22%23E4E7F0%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22556%22%20y%3D%2254%22%20font-size%3D%2215%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3ETR-4821%3C%2Ftext%3E%3Ctext%20x%3D%22556%22%20y%3D%2276%22%20font-size%3D%2212%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22end%22%20%3E%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%20%E2%86%90%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9%3C%2Ftext%3E%3Ctext%20x%3D%22378%22%20y%3D%2253%22%20font-size%3D%2211%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%3C%2Ftext%3E%3Ctext%20x%3D%22524%22%20y%3D%22360%22%20font-size%3D%2212%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D8%AA%D9%85%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%3C%2Ftext%3E%3Ctext%20x%3D%22524%22%20y%3D%22378%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E08%3A10%3C%2Ftext%3E%3Ctext%20x%3D%22352%22%20y%3D%22360%22%20font-size%3D%2212%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D9%81%D9%8A%20%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82%3C%2Ftext%3E%3Ctext%20x%3D%22352%22%20y%3D%22378%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E%D8%A7%D9%84%D8%A2%D9%86%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22360%22%20font-size%3D%2212%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D8%AA%D9%85%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22378%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E10%3A00%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22321%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22350%22%20font-size%3D%2223%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E1%D8%B3%2050%D8%AF%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22372%22%20font-size%3D%2211%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E98%25%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%3C%2Ftext%3E%3C%2Fsvg%3E" alt="تتبّع شحنتك بسهولة" loading="lazy"/></div>
+      <div class="fshot framed"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20420%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23EEF1F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22g%22%20width%3D%2240%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M40%200H0V40%22%20stroke%3D%22%232A335A%22%20fill%3D%22none%22%2F%3E%3C%2Fpattern%3E%3CclipPath%20id%3D%22cp%22%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20rx%3D%220%22%2F%3E%3C%2FclipPath%3E%3ClinearGradient%20id%3D%22mp%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231E274A%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23141B34%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22sh%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22130%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%228%22%20stdDeviation%3D%229%22%20flood-color%3D%22%23161E3C%22%20flood-opacity%3D%22.14%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20fill%3D%22url%28%23mp%29%22%2F%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M20%2090H330M130%200V280M380%2020V300M20%20200H590M240%2060H600%22%20stroke%3D%22%233A436B%22%20stroke-width%3D%223%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M60%20236%20C170%20236%20170%20130%20300%20130%20S%20470%20176%20540%2078%22%20fill%3D%22none%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%221%2013%22%2F%3E%3Cpath%20d%3D%22M60%20236%20C170%20236%20170%20130%20300%20130%22%20fill%3D%22none%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22260%22%20stroke-dashoffset%3D%22260%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20from%3D%22260%22%20to%3D%220%22%20dur%3D%221.8s%22%20fill%3D%22freeze%22%2F%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22236%22%20r%3D%2210%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22236%22%20r%3D%224.5%22%20fill%3D%22%23161E3C%22%2F%3E%3Ccircle%20cx%3D%22540%22%20cy%3D%2278%22%20r%3D%2215%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M540%2070v10M535%2075h10%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22540%22%20cy%3D%2278%22%20r%3D%2215%22%20fill%3D%22none%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%222%22%3E%3Canimate%20attributeName%3D%22r%22%20values%3D%2215%3B30%22%20dur%3D%222s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.7%3B0%22%20dur%3D%222s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fcircle%3E%3Cg%3E%3Crect%20x%3D%22-15%22%20y%3D%22-10%22%20width%3D%2230%22%20height%3D%2220%22%20rx%3D%225%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%22-7%22%20width%3D%2211%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%23161E3C%22%2F%3E%3CanimateMotion%20dur%3D%227s%22%20repeatCount%3D%22indefinite%22%20rotate%3D%22auto%22%20path%3D%22M60%20236%20C170%20236%20170%20130%20300%20130%20S%20470%20176%20540%2078%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22226%22%20height%3D%2268%22%20rx%3D%2216%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%2249%22%20r%3D%225%22%20fill%3D%22%230D944E%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%221%3B.3%3B1%22%20dur%3D%221.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fcircle%3E%3Crect%20x%3D%2224%22%20y%3D%22288%22%20width%3D%22552%22%20height%3D%22110%22%20rx%3D%2220%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Cline%20x1%3D%2276%22%20y1%3D%22330%22%20x2%3D%22420%22%20y2%3D%22330%22%20stroke%3D%22%23E4E7F0%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2276%22%20y1%3D%22330%22%20x2%3D%22248%22%20y2%3D%22330%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22172%22%20stroke-dashoffset%3D%22172%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20from%3D%22172%22%20to%3D%220%22%20dur%3D%221.6s%22%20fill%3D%22freeze%22%2F%3E%3C%2Fline%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%22330%22%20r%3D%229%22%20fill%3D%22%23E15C14%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%22248%22%20cy%3D%22330%22%20r%3D%229%22%20fill%3D%22%23E15C14%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22330%22%20r%3D%229%22%20fill%3D%22%23fff%22%20stroke%3D%22%23C9D1E8%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22462%22%20y1%3D%22308%22%20x2%3D%22462%22%20y2%3D%22378%22%20stroke%3D%22%23E4E7F0%22%2F%3E%3Ctext%20x%3D%2244%22%20y%3D%2254%22%20font-size%3D%2215%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3ETR-4821%3C%2Ftext%3E%3Ctext%20x%3D%2244%22%20y%3D%2276%22%20font-size%3D%2212%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22start%22%20%3ECairo%20%E2%86%92%20Alexandria%3C%2Ftext%3E%3Ctext%20x%3D%22222%22%20y%3D%2253%22%20font-size%3D%2211%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3ELive%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22360%22%20font-size%3D%2212%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3EPicked%20up%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22378%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E08%3A10%3C%2Ftext%3E%3Ctext%20x%3D%22248%22%20y%3D%22360%22%20font-size%3D%2212%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3EIn%20transit%3C%2Ftext%3E%3Ctext%20x%3D%22248%22%20y%3D%22378%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3ENow%3C%2Ftext%3E%3Ctext%20x%3D%22420%22%20y%3D%22360%22%20font-size%3D%2212%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3EDelivered%3C%2Ftext%3E%3Ctext%20x%3D%22420%22%20y%3D%22378%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E10%3A00%3C%2Ftext%3E%3Ctext%20x%3D%22520%22%20y%3D%22321%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3EETA%3C%2Ftext%3E%3Ctext%20x%3D%22520%22%20y%3D%22350%22%20font-size%3D%2223%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E1h%2050m%3C%2Ftext%3E%3Ctext%20x%3D%22520%22%20y%3D%22372%22%20font-size%3D%2211%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E98%25%20on%20time%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Track your load easily" loading="lazy"/></div>
     </div>
 
     <div class="frow reveal">
       <div class="ftext">
-        <span class="fnum">03 — التحليل</span>
-        <h3>لوحة واحدة للعملية كلها</h3>
-        <p>تحليلات مباشرة لكل شحناتك. تابع الأداء بمؤشرات واضحة، وراجع المستندات والبيانات المالية، وخد قرارات أسرع وأذكى.</p>
+        <span class="fnum">03 — ANALYSE</span>
+        <h3>One dashboard, full operation</h3>
+        <p>All your loads, documents and financials in one place. Review on-time performance, costs and trends — and pull the reports your finance team needs without chasing PDFs.</p>
         <ul class="fchecks">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>مؤشرات أداء وتقارير</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>كل المستندات في مكان واحد</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>On-time performance & cost reports</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All documents in one place</li>
         </ul>
-        <a href="shippers-ar.html" class="btn btn-line">اعرف أكتر <span class="arr">→</span></a>
+        <a href="shippers.html" class="btn btn-line">Learn more <span class="arr">→</span></a>
       </div>
-      <div class="fshot framed"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20420%22%20font-family%3D%22Noto%20Kufi%20Arabic%2CTahoma%2CArial%2Csans-serif%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23EEF1F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22sh%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22130%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%228%22%20stdDeviation%3D%229%22%20flood-color%3D%22%23161E3C%22%20flood-opacity%3D%22.14%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate%28600%2C0%29%20scale%28-1%2C1%29%22%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%2228%22%20width%3D%22128%22%20height%3D%2230%22%20rx%3D%2215%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E4E7F0%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%2272%22%20width%3D%22172%22%20height%3D%2278%22%20rx%3D%2215%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%22144%22%20y%3D%22112%22%20width%3D%2248%22%20height%3D%2222%22%20rx%3D%2211%22%20fill%3D%22%23D5EBE0%22%2F%3E%3Crect%20x%3D%22214%22%20y%3D%2272%22%20width%3D%22172%22%20height%3D%2278%22%20rx%3D%2215%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%22326%22%20y%3D%22112%22%20width%3D%2248%22%20height%3D%2222%22%20rx%3D%2211%22%20fill%3D%22%23D5EBE0%22%2F%3E%3Crect%20x%3D%22396%22%20y%3D%2272%22%20width%3D%22172%22%20height%3D%2278%22%20rx%3D%2215%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%22508%22%20y%3D%22112%22%20width%3D%2248%22%20height%3D%2222%22%20rx%3D%2211%22%20fill%3D%22%23D5EBE0%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%22166%22%20width%3D%22330%22%20height%3D%22226%22%20rx%3D%2218%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%2260%22%20dur%3D%22.8s%22%20begin%3D%220.00s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22302%22%20dur%3D%22.8s%22%20begin%3D%220.00s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%2293%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%2286%22%20dur%3D%22.8s%22%20begin%3D%220.08s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22276%22%20dur%3D%22.8s%22%20begin%3D%220.08s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22130%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%2270%22%20dur%3D%22.8s%22%20begin%3D%220.16s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22292%22%20dur%3D%22.8s%22%20begin%3D%220.16s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22167%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%22106%22%20dur%3D%22.8s%22%20begin%3D%220.24s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22256%22%20dur%3D%22.8s%22%20begin%3D%220.24s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22204%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%2294%22%20dur%3D%22.8s%22%20begin%3D%220.32s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22268%22%20dur%3D%22.8s%22%20begin%3D%220.32s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22241%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%22120%22%20dur%3D%22.8s%22%20begin%3D%220.40s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22242%22%20dur%3D%22.8s%22%20begin%3D%220.40s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22278%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%22110%22%20dur%3D%22.8s%22%20begin%3D%220.48s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22252%22%20dur%3D%22.8s%22%20begin%3D%220.48s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22315%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23E15C14%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%22134%22%20dur%3D%22.8s%22%20begin%3D%220.56s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22228%22%20dur%3D%22.8s%22%20begin%3D%220.56s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22378%22%20y%3D%22166%22%20width%3D%22190%22%20height%3D%22226%22%20rx%3D%2218%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Cg%20transform%3D%22rotate%28-90%20473%20262%29%22%3E%3Ccircle%20cx%3D%22473%22%20cy%3D%22262%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23E7EBF4%22%20stroke-width%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22473%22%20cy%3D%22262%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22251.3%22%20stroke-dashoffset%3D%22251.3%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20from%3D%22251.3%22%20to%3D%225%22%20dur%3D%221.4s%22%20fill%3D%22freeze%22%2F%3E%3C%2Fcircle%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22402%22%20cy%3D%22330%22%20r%3D%225%22%20fill%3D%22%230D944E%22%2F%3E%3Ccircle%20cx%3D%22402%22%20cy%3D%22356%22%20r%3D%225%22%20fill%3D%22%23E15C14%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22568%22%20y%3D%2248%22%20font-size%3D%2218%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E%D9%84%D9%88%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA%3C%2Ftext%3E%3Ctext%20x%3D%2296%22%20y%3D%2248%22%20font-size%3D%2211.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3E%D8%A2%D8%AE%D8%B1%2030%20%D9%8A%D9%88%D9%85%3C%2Ftext%3E%3Ctext%20x%3D%22550%22%20y%3D%2296%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22end%22%20%3E%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%20%D8%A8%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%3C%2Ftext%3E%3Ctext%20x%3D%22550%22%20y%3D%22130%22%20font-size%3D%2223%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E98%25%3C%2Ftext%3E%3Ctext%20x%3D%22432%22%20y%3D%22127%22%20font-size%3D%2210.5%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E%2B2.1%25%3C%2Ftext%3E%3Ctext%20x%3D%22368%22%20y%3D%2296%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22end%22%20%3E%D8%A7%D9%84%D8%B4%D8%AD%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%91%D9%85%D8%A9%3C%2Ftext%3E%3Ctext%20x%3D%22368%22%20y%3D%22130%22%20font-size%3D%2223%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E1%2C240%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%22127%22%20font-size%3D%2210.5%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E%2B14%25%3C%2Ftext%3E%3Ctext%20x%3D%22186%22%20y%3D%2296%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22end%22%20%3E%D8%A5%D8%AC%D9%85%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%A5%D9%86%D9%81%D8%A7%D9%82%3C%2Ftext%3E%3Ctext%20x%3D%22186%22%20y%3D%22130%22%20font-size%3D%2219%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E3.2%20%D9%85%20%D8%AC.%D9%85%3C%2Ftext%3E%3Ctext%20x%3D%2268%22%20y%3D%22127%22%20font-size%3D%2210.5%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E-6%25%3C%2Ftext%3E%3Ctext%20x%3D%22546%22%20y%3D%22196%22%20font-size%3D%2213%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E%D8%A7%D9%84%D8%B4%D8%AD%D9%86%D8%A7%D8%AA%20%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%D8%A7%D9%8B%3C%2Ftext%3E%3Ctext%20x%3D%22532%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E1%3C%2Ftext%3E%3Ctext%20x%3D%22495%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E2%3C%2Ftext%3E%3Ctext%20x%3D%22458%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E3%3C%2Ftext%3E%3Ctext%20x%3D%22421%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E4%3C%2Ftext%3E%3Ctext%20x%3D%22384%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E5%3C%2Ftext%3E%3Ctext%20x%3D%22347%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E6%3C%2Ftext%3E%3Ctext%20x%3D%22310%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E7%3C%2Ftext%3E%3Ctext%20x%3D%22273%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3E8%3C%2Ftext%3E%3Ctext%20x%3D%22202%22%20y%3D%22196%22%20font-size%3D%2213%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E%D8%AD%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3C%2Ftext%3E%3Ctext%20x%3D%22127%22%20y%3D%22269%22%20font-size%3D%2220%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E98%25%3C%2Ftext%3E%3Ctext%20x%3D%22186%22%20y%3D%22334%22%20font-size%3D%2212%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22end%22%20%3E%D8%AA%D9%85%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22334%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3E1%2C215%3C%2Ftext%3E%3Ctext%20x%3D%22186%22%20y%3D%22360%22%20font-size%3D%2212%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22end%22%20%3E%D9%81%D9%8A%20%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22360%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3E25%3C%2Ftext%3E%3C%2Fsvg%3E" alt="لوحة تحكّم تحليلية" loading="lazy"/></div>
+      <div class="fshot framed"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20420%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23EEF1F8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22sh%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22130%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%228%22%20stdDeviation%3D%229%22%20flood-color%3D%22%23161E3C%22%20flood-opacity%3D%22.14%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%2228%22%20width%3D%22128%22%20height%3D%2230%22%20rx%3D%2215%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E4E7F0%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%2272%22%20width%3D%22172%22%20height%3D%2278%22%20rx%3D%2215%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%22144%22%20y%3D%22112%22%20width%3D%2248%22%20height%3D%2222%22%20rx%3D%2211%22%20fill%3D%22%23D5EBE0%22%2F%3E%3Crect%20x%3D%22214%22%20y%3D%2272%22%20width%3D%22172%22%20height%3D%2278%22%20rx%3D%2215%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%22326%22%20y%3D%22112%22%20width%3D%2248%22%20height%3D%2222%22%20rx%3D%2211%22%20fill%3D%22%23D5EBE0%22%2F%3E%3Crect%20x%3D%22396%22%20y%3D%2272%22%20width%3D%22172%22%20height%3D%2278%22%20rx%3D%2215%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%22508%22%20y%3D%22112%22%20width%3D%2248%22%20height%3D%2222%22%20rx%3D%2211%22%20fill%3D%22%23D5EBE0%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%22166%22%20width%3D%22330%22%20height%3D%22226%22%20rx%3D%2218%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%2260%22%20dur%3D%22.8s%22%20begin%3D%220.00s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22302%22%20dur%3D%22.8s%22%20begin%3D%220.00s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%2293%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%2286%22%20dur%3D%22.8s%22%20begin%3D%220.08s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22276%22%20dur%3D%22.8s%22%20begin%3D%220.08s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22130%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%2270%22%20dur%3D%22.8s%22%20begin%3D%220.16s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22292%22%20dur%3D%22.8s%22%20begin%3D%220.16s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22167%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%22106%22%20dur%3D%22.8s%22%20begin%3D%220.24s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22256%22%20dur%3D%22.8s%22%20begin%3D%220.24s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22204%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%2294%22%20dur%3D%22.8s%22%20begin%3D%220.32s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22268%22%20dur%3D%22.8s%22%20begin%3D%220.32s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22241%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%22120%22%20dur%3D%22.8s%22%20begin%3D%220.40s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22242%22%20dur%3D%22.8s%22%20begin%3D%220.40s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22278%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23C9D1E8%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%22110%22%20dur%3D%22.8s%22%20begin%3D%220.48s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22252%22%20dur%3D%22.8s%22%20begin%3D%220.48s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22315%22%20y%3D%22362%22%20width%3D%2224%22%20height%3D%220%22%20rx%3D%226%22%20fill%3D%22%23E15C14%22%3E%3Canimate%20attributeName%3D%22height%22%20from%3D%220%22%20to%3D%22134%22%20dur%3D%22.8s%22%20begin%3D%220.56s%22%20fill%3D%22freeze%22%2F%3E%3Canimate%20attributeName%3D%22y%22%20from%3D%22362%22%20to%3D%22228%22%20dur%3D%22.8s%22%20begin%3D%220.56s%22%20fill%3D%22freeze%22%2F%3E%3C%2Frect%3E%3Crect%20x%3D%22378%22%20y%3D%22166%22%20width%3D%22190%22%20height%3D%22226%22%20rx%3D%2218%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23sh%29%22%2F%3E%3Cg%20transform%3D%22rotate%28-90%20473%20262%29%22%3E%3Ccircle%20cx%3D%22473%22%20cy%3D%22262%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23E7EBF4%22%20stroke-width%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22473%22%20cy%3D%22262%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23E15C14%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22251.3%22%20stroke-dashoffset%3D%22251.3%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20from%3D%22251.3%22%20to%3D%225%22%20dur%3D%221.4s%22%20fill%3D%22freeze%22%2F%3E%3C%2Fcircle%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22402%22%20cy%3D%22330%22%20r%3D%225%22%20fill%3D%22%230D944E%22%2F%3E%3Ccircle%20cx%3D%22402%22%20cy%3D%22356%22%20r%3D%225%22%20fill%3D%22%23E15C14%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2248%22%20font-size%3D%2218%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3EOperations%20dashboard%3C%2Ftext%3E%3Ctext%20x%3D%22504%22%20y%3D%2248%22%20font-size%3D%2211.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20%3ELast%2030%20days%3C%2Ftext%3E%3Ctext%20x%3D%2250%22%20y%3D%2296%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22start%22%20%3EOn-time%20rate%3C%2Ftext%3E%3Ctext%20x%3D%2250%22%20y%3D%22130%22%20font-size%3D%2223%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3E98%25%3C%2Ftext%3E%3Ctext%20x%3D%22168%22%20y%3D%22127%22%20font-size%3D%2210.5%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E%2B2.1%25%3C%2Ftext%3E%3Ctext%20x%3D%22232%22%20y%3D%2296%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22start%22%20%3ELoads%20delivered%3C%2Ftext%3E%3Ctext%20x%3D%22232%22%20y%3D%22130%22%20font-size%3D%2223%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3E1%2C240%3C%2Ftext%3E%3Ctext%20x%3D%22350%22%20y%3D%22127%22%20font-size%3D%2210.5%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E%2B14%25%3C%2Ftext%3E%3Ctext%20x%3D%22414%22%20y%3D%2296%22%20font-size%3D%2211%22%20fill%3D%22%235B637A%22%20font-weight%3D%22700%22%20text-anchor%3D%22start%22%20%3ETotal%20spend%3C%2Ftext%3E%3Ctext%20x%3D%22414%22%20y%3D%22130%22%20font-size%3D%2219%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3EEGP%203.2M%3C%2Ftext%3E%3Ctext%20x%3D%22532%22%20y%3D%22127%22%20font-size%3D%2210.5%22%20fill%3D%22%230D944E%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E-6%25%3C%2Ftext%3E%3Ctext%20x%3D%2254%22%20y%3D%22196%22%20font-size%3D%2213%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3ELoads%20per%20week%3C%2Ftext%3E%3Ctext%20x%3D%2268%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3EW1%3C%2Ftext%3E%3Ctext%20x%3D%22105%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3EW2%3C%2Ftext%3E%3Ctext%20x%3D%22142%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3EW3%3C%2Ftext%3E%3Ctext%20x%3D%22179%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3EW4%3C%2Ftext%3E%3Ctext%20x%3D%22216%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3EW5%3C%2Ftext%3E%3Ctext%20x%3D%22253%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3EW6%3C%2Ftext%3E%3Ctext%20x%3D%22290%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3EW7%3C%2Ftext%3E%3Ctext%20x%3D%22327%22%20y%3D%22380%22%20font-size%3D%2210%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20%3EW8%3C%2Ftext%3E%3Ctext%20x%3D%22398%22%20y%3D%22196%22%20font-size%3D%2213%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22start%22%20%3EDelivery%20status%3C%2Ftext%3E%3Ctext%20x%3D%22473%22%20y%3D%22269%22%20font-size%3D%2220%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20%3E98%25%3C%2Ftext%3E%3Ctext%20x%3D%22414%22%20y%3D%22334%22%20font-size%3D%2212%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22start%22%20%3EDelivered%3C%2Ftext%3E%3Ctext%20x%3D%22548%22%20y%3D%22334%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E1%2C215%3C%2Ftext%3E%3Ctext%20x%3D%22414%22%20y%3D%22360%22%20font-size%3D%2212%22%20fill%3D%22%235B637A%22%20font-weight%3D%22600%22%20text-anchor%3D%22start%22%20%3EIn%20transit%3C%2Ftext%3E%3Ctext%20x%3D%22548%22%20y%3D%22360%22%20font-size%3D%2212.5%22%20fill%3D%22%23161E3C%22%20font-weight%3D%22800%22%20text-anchor%3D%22end%22%20%3E25%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Analytical dashboard" loading="lazy"/></div>
     </div>
   </div>
 </section>
 
+<!-- ================= STATS ================= -->
 <section class="stats-band">
   <div class="container">
     <div class="stats-inner reveal">
-      <div class="stat"><b data-count="30000" data-suffix="K+" data-divide="1000">0</b><span>ناقل في المنطقة</span></div>
-      <div class="stat"><b data-count="98" data-suffix="%">0</b><span>التزام بالمواعيد</span></div>
-      <div class="stat"><b data-count="1000000" data-suffix="M+" data-divide="1000000">0</b><span>شحنة تم تسليمها</span></div>
-      <div class="stat"><b data-count="3">0</b><span>دول بنخدمها</span></div>
+      <div class="stat"><b data-count="30000" data-suffix="K+" data-divide="1000">0</b><span>Carriers across the region</span></div>
+      <div class="stat"><b data-count="98" data-suffix="%">0</b><span>On-time performance</span></div>
+      <div class="stat"><b data-count="1000000" data-suffix="M+" data-divide="1000000">0</b><span>Loads delivered</span></div>
+      <div class="stat"><b data-count="3">0</b><span>Countries served</span></div>
     </div>
   </div>
 </section>
 
+<!-- ================= TESTIMONIALS ================= -->
 <section class="sec tint">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">قصص عملائنا</span>
-      <h2>عملاؤنا بيقولوا إيه عن ROUTEWISE.</h2>
+      <span class="eyebrow">Customer stories</span>
+      <h2>ROUTEWISE from the eyes of our customers.</h2>
     </div>
     <div class="twrap">
-      <div class="tviewport"><div class="ttrack" id="ttrack"></div></div>
+      <div class="tviewport">
+        <div class="ttrack" id="ttrack"></div>
+      </div>
       <div class="tnav">
         <div class="tdots" id="tdots"></div>
         <div class="tarrows">
-          <button id="tprev" aria-label="السابق">→</button>
-          <button id="tnext" aria-label="التالي">←</button>
+          <button id="tprev" aria-label="Previous">←</button>
+          <button id="tnext" aria-label="Next">→</button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ================= PRESS ================= -->
 <section class="sec" id="press">
   <div class="container">
     <div class="section-head center">
-      <span class="eyebrow">في الصحافة</span>
-      <h2>قصص عن ROUTEWISE بنعتز بيها.</h2>
+      <span class="eyebrow">In the press</span>
+      <h2>Stories about ROUTEWISE we especially love.</h2>
     </div>
   </div>
   <div class="press-marquee">
@@ -604,87 +739,89 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
   </div>
 </section>
 
+<!-- ================= COVERAGE ================= -->
 <section class="sec on-dark">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow light">تغطية إقليمية</span>
-      <h2>بنشتغل في 3 أسواق، بمنصة واحدة.</h2>
-      <p>من دلتا النيل للخليج — ROUTEWISE بتخلي البضائع تتحرك على أهم ممرات التجارة في المنطقة.</p>
+      <span class="eyebrow light">Regional coverage</span>
+      <h2>Operating across three markets, one platform.</h2>
+      <p>From the Nile Delta to the Gulf — ROUTEWISE keeps goods moving across the region's most important trade corridors.</p>
     </div>
     <div class="cov-grid">
       <div class="covcard reveal">
         <div class="flagrow">
           <span class="flag">🇪🇬</span>
-          <h3>مصر</h3>
+          <h3>Egypt</h3>
         </div>
-        <p style="color:#AEB6CC;font-size:14px;margin-bottom:6px">سوقنا الأساسي وأكبر شبكة عندنا.</p>
-        <div class="cities"><span>القاهرة</span><span>وسط البلد</span><span>السخنة</span><span>الإسكندرية</span><span>بورسعيد</span><span>دمياط</span></div>
+        <p style="color:#AEB6CC;font-size:14px;margin-bottom:6px">Our home market and largest network.</p>
+        <div class="cities"><span>Cairo HQ</span><span>Downtown</span><span>Sokhna</span><span>Alexandria</span><span>Port Said</span><span>Damietta</span></div>
       </div>
       <div class="covcard reveal d1">
         <div class="flagrow">
           <span class="flag">🇸🇦</span>
-          <h3>السعودية</h3>
+          <h3>Saudi Arabia</h3>
         </div>
-        <p style="color:#AEB6CC;font-size:14px;margin-bottom:6px">بنخدم أهم المراكز الصناعية في المملكة.</p>
-        <div class="cities"><span>جدة</span><span>الدمام</span><span>الرياض</span></div>
+        <p style="color:#AEB6CC;font-size:14px;margin-bottom:6px">Serving the Kingdom's key industrial hubs.</p>
+        <div class="cities"><span>Jeddah</span><span>Dammam</span><span>Riyadh</span></div>
       </div>
       <div class="covcard reveal d2">
         <div class="flagrow">
           <span class="flag">🇦🇪</span>
-          <h3>الإمارات</h3>
+          <h3>United Arab Emirates</h3>
         </div>
-        <p style="color:#AEB6CC;font-size:14px;margin-bottom:6px">بنربط طرق التجارة في الخليج.</p>
-        <div class="cities"><span>دبي</span></div>
+        <p style="color:#AEB6CC;font-size:14px;margin-bottom:6px">Connecting Gulf trade routes.</p>
+        <div class="cities"><span>Dubai</span></div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ================= FOR CARRIERS ================= -->
 <section class="sec tint" id="for-carriers">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">للناقلين</span>
-      <h2>لاقي شحنات تخلّي شاحناتك دايماً شغّالة.</h2>
-      <p>انضم لأكثر من 30,000 ناقل في مصر والسعودية والإمارات بيستخدموا ROUTEWISE عشان يلاقوا شغل ثابت، يختاروا الشحنات اللي تناسب خطوطهم، ويستلموا فلوسهم أسرع.</p>
+      <span class="eyebrow">For carriers</span>
+      <h2>Find loads that keep your trucks earning.</h2>
+      <p>Join 30,000+ carriers across Egypt, Saudi Arabia and the UAE who use ROUTEWISE to source steady work, choose loads that fit their routes, and get paid faster.</p>
     </div>
     <div class="frow reveal">
       <div class="ftext">
-        <span class="fnum">اشتغل معانا</span>
-        <h3>سوق شحنات معمول مخصوص للناقلين.</h3>
-        <p>تصفّح الشحنات المتاحة، اقبل اللي يناسب شاحنتك وخطوطك، وشغّل عملياتك من تطبيق واحد — بأسعار شفافة ودفع أسرع من الطرق التقليدية.</p>
+        <span class="fnum">Drive with us</span>
+        <h3>A marketplace built for carriers.</h3>
+        <p>Browse open loads, accept what fits your truck and routes, and run your operation from one app — with transparent pricing and faster payouts than the offline alternative.</p>
         <ul class="fchecks">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>سوق شحنات من غير تكاليف مخفية</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>اختار الشحنات المناسبة لخطوطك</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>أرباح واضحة ودفع أسرع</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A marketplace of loads, no hidden costs</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Choose loads that fit your routes</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#E15C14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Transparent earnings and fast payment</li>
         </ul>
-        <a href="carriers-ar.html" class="btn btn-primary">انضم كناقل <span class="arr">→</span></a>
+        <a href="carriers.html" class="btn btn-primary">Become a carrier <span class="arr">→</span></a>
       </div>
       <div class="phone-wrap reveal d1">
         <div class="phone">
           <div class="notch"></div>
           <div class="pscreen">
-            <div class="ptop"><b>الشحنات المتاحة</b><span class="bal">الرصيد · 18,400 ج.م</span></div>
+            <div class="ptop"><b>Available loads</b><span class="bal">Balance · EGP 18,400</span></div>
             <div class="loadcard">
-              <div class="lc-top"><span class="route"><span class="dotx"></span>القاهرة ← الإسكندرية</span><span class="pay">4,200 ج.م</span></div>
-              <div class="meta"><span>مفتوحة</span><span>22 طن</span><span>النهارده</span></div>
+              <div class="lc-top"><span class="route"><span class="dotx"></span>Cairo → Alexandria</span><span class="pay">EGP 4,200</span></div>
+              <div class="meta"><span>Flatbed</span><span>22 tons</span><span>Today</span></div>
             </div>
             <div class="loadcard">
-              <div class="lc-top"><span class="route"><span class="dotx"></span>السخنة ← القاهرة</span><span class="pay">3,650 ج.م</span></div>
-              <div class="meta"><span>مغلقة جامبو</span><span>18 طن</span><span>بكره</span></div>
+              <div class="lc-top"><span class="route"><span class="dotx"></span>Sokhna → Cairo</span><span class="pay">EGP 3,650</span></div>
+              <div class="meta"><span>Closed Jumbo</span><span>18 tons</span><span>Tomorrow</span></div>
             </div>
             <div class="loadcard">
-              <div class="lc-top"><span class="route"><span class="dotx"></span>الإسكندرية ← دمياط</span><span class="pay">2,900 ج.م</span></div>
-              <div class="meta"><span>ستائر جانبية</span><span>15 طن</span><span>الخميس</span></div>
+              <div class="lc-top"><span class="route"><span class="dotx"></span>Alexandria → Damietta</span><span class="pay">EGP 2,900</span></div>
+              <div class="meta"><span>Curtain Sides</span><span>15 tons</span><span>Thu</span></div>
             </div>
-            <div class="pbtn">اطلب الشحنة ←</div>
+            <div class="pbtn">Request load →</div>
           </div>
           <div class="float-tag ft-pay">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#0D944E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            تم الدفع
+            Payment received
           </div>
           <div class="float-tag ft-new">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#E15C14" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#E15C14" stroke-width="2" stroke-linecap="round"/></svg>
-            3 شحنات جديدة
+            3 new loads
           </div>
         </div>
       </div>
@@ -692,89 +829,84 @@ h1,h2,h3,h4{line-height:1.25;font-weight:800}
   </div>
 </section>
 
+<!-- ================= CTA ================= -->
 <section class="cta" id="get-started">
   <div class="container">
     <div class="cta-inner reveal">
       <div class="glow"></div>
-      <span class="eyebrow light" style="justify-content:center;display:flex">ابدأ دلوقتي</span>
-      <h2>جاهز تدفع الاقتصادات قُدُماً؟</h2>
-      <p>سواء بتشحن بضائع أو بتنقلها، الانضمام لـ ROUTEWISE بياخد دقايق. اختار طريقك ونبدأ.</p>
+      <span class="eyebrow light" style="justify-content:center;display:flex">Get started</span>
+      <h2>Ready to move economies forward?</h2>
+      <p>Whether you ship goods or carry them, joining ROUTEWISE takes minutes. Pick your side and let's get rolling.</p>
       <div class="hero-cta">
-        <a href="#" class="btn btn-primary js-quote">اطلب عرض سعر <span class="arr">→</span></a>
-        <a href="carriers-ar.html" class="btn btn-ghost">انضم كناقل</a>
+        <a href="#" class="btn btn-primary js-quote">Request a quote <span class="arr">→</span></a>
+        <a href="carriers.html" class="btn btn-ghost">Become a carrier</a>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ================= FOOTER ================= -->
 <footer class="footer">
   <div class="container">
     <div class="foot-grid">
       <div>
-        <a href="index-ar.html" class="brand" aria-label="ROUTEWISE — الرئيسية">
-          <img class="logo logo-light" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20150%2036%22%3E%3Cg%20transform%3D%22translate%28116%2C3%29%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M8%2022C8%2014%2013%2015%2015%2015S22%2016%2022%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2222%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%228%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22108%22%20y%3D%2227%22%20text-anchor%3D%22end%22%20font-family%3D%22Noto%20Kufi%20Arabic%2CTahoma%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2222%22%20textLength%3D%22100%22%20lengthAdjust%3D%22spacingAndGlyphs%22%20fill%3D%22%23FFFFFF%22%3E%D8%B1%D9%88%D8%AA%20%3Ctspan%20fill%3D%22%23E15C14%22%3E%D9%88%D8%A7%D9%8A%D8%B2%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ROUTEWISE" /><img class="logo logo-dark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20150%2036%22%3E%3Cg%20transform%3D%22translate%28116%2C3%29%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M8%2022C8%2014%2013%2015%2015%2015S22%2016%2022%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2222%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%228%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22108%22%20y%3D%2227%22%20text-anchor%3D%22end%22%20font-family%3D%22Noto%20Kufi%20Arabic%2CTahoma%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2222%22%20textLength%3D%22100%22%20lengthAdjust%3D%22spacingAndGlyphs%22%20fill%3D%22%23161E3C%22%3E%D8%B1%D9%88%D8%AA%20%3Ctspan%20fill%3D%22%23E15C14%22%3E%D9%88%D8%A7%D9%8A%D8%B2%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ROUTEWISE" />
+        <a href="index.html" class="brand" aria-label="ROUTEWISE — home">
+          <img class="logo logo-light" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20196%2036%22%3E%3Cg%20transform%3D%22translate%282%2C3%29%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M8%2022C8%2014%2013%2015%2015%2015S22%2016%2022%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2222%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%228%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2242%22%20y%3D%2226%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2223%22%20textLength%3D%22150%22%20lengthAdjust%3D%22spacingAndGlyphs%22%20fill%3D%22%23FFFFFF%22%3EROUTE%3Ctspan%20fill%3D%22%23E15C14%22%3EWISE%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ROUTEWISE" /><img class="logo logo-dark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20196%2036%22%3E%3Cg%20transform%3D%22translate%282%2C3%29%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23E15C14%22%2F%3E%3Cpath%20d%3D%22M8%2022C8%2014%2013%2015%2015%2015S22%2016%2022%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2222%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%228%22%20r%3D%222.6%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2242%22%20y%3D%2226%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2223%22%20textLength%3D%22150%22%20lengthAdjust%3D%22spacingAndGlyphs%22%20fill%3D%22%23161E3C%22%3EROUTE%3Ctspan%20fill%3D%22%23E15C14%22%3EWISE%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt="ROUTEWISE" />
         </a>
-        <p class="ftag">ندفع الاقتصادات قُدُماً — وبنخلّي النقل البري أسهل، أوثق، وأكفأ في المنطقة.</p>
-        <div class="foot-apps"><a href="https://play.google.com/store/apps/details?id=com.shyft.carrier" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" style="flex:none"><path fill="#00C1F2" d="M3 3 9 12 3 21Z"/><path fill="#2BE26B" d="M3 3 14.9 8.9 9 12Z"/><path fill="#FB4D58" d="M3 21 9 12 14.9 15.1Z"/><path fill="#FFC712" d="M14.9 8.9 21 12 14.9 15.1 9 12Z"/></svg>Google Play</a></div>
+        <p class="ftag">Moving economies forward — making trucking efficient, reliable and convenient across the region.</p>
+        <div class="foot-apps">
+          <a href="#"><svg width="15" height="15" viewBox="0 0 24 24" style="flex:none"><path fill="#00C1F2" d="M3 3 9 12 3 21Z"/><path fill="#2BE26B" d="M3 3 14.9 8.9 9 12Z"/><path fill="#FB4D58" d="M3 21 9 12 14.9 15.1Z"/><path fill="#FFC712" d="M14.9 8.9 21 12 14.9 15.1 9 12Z"/></svg>Google Play</a>
+        </div>
       </div>
       <div>
-        <h5>المنصة</h5>
+        <h5>Platform</h5>
         <ul>
-          <li><a href="shippers-ar.html">للشاحنين</a></li>
-          <li><a href="carriers-ar.html">للناقلين</a></li>
-          <li><a href="#why">ليه ROUTEWISE</a></li>
-          <li><a href="#platform">المزايا</a></li>
+          <li><a href="shippers.html">For Shippers</a></li>
+          <li><a href="carriers.html">For Carriers</a></li>
+          <li><a href="#why">Why ROUTEWISE</a></li>
+          <li><a href="#platform">Features</a></li>
         </ul>
       </div>
       <div>
-        <h5>الشركة</h5>
+        <h5>Company</h5>
         <ul>
-          <li><a href="https://careers.trella.app/" target="_blank" rel="noopener">الوظائف</a></li>
-          <li><a href="esg-ar.html">الاستدامة والحوكمة</a></li>
-          <li><a href="#">المدونة</a></li>
-          <li><a href="#">كلمنا</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="esg.html">ESG</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact Us</a></li>
         </ul>
       </div>
       <div>
-        <h5>تواصل معانا</h5>
+        <h5>Get in touch</h5>
         <ul>
           <li><a href="mailto:contact@routewise.app">contact@routewise.app</a></li>
           <li><a href="mailto:press@routewise.app">press@routewise.app</a></li>
-          <li><a href="#">مصر · السعودية · الإمارات</a></li>
+          <li><a href="#">Egypt · Saudi Arabia · UAE</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <p>© 2026 ROUTEWISE. جميع الحقوق محفوظة. &nbsp;·&nbsp; السجل الضريبي: 728-220-857</p>
+      <p>© 2026 ROUTEWISE. All rights reserved. &nbsp;·&nbsp; Tax registration: 728-220-857</p>
       <div class="foot-social">
-        <a href="https://www.facebook.com/trellaapp/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M13 22v-9h3l.5-4H13V6.5c0-1 .3-1.5 1.8-1.5H17V1.4C16.5 1.3 15 1.2 13.5 1.2c-3.3 0-5.5 2-5.5 5.7V9H5v4h3v9h5z"/></svg></a>
-        <a href="https://www.linkedin.com/company/trellaapp" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M4.5 3.5A2.5 2.5 0 1 1 2 6a2.5 2.5 0 0 1 2.5-2.5zM2.5 8.5h4V21h-4zM9 8.5h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.7c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9z"/></svg></a>
-        <a href="https://www.instagram.com/trella.app/?hl=en" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.4" fill="#fff"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M13 22v-9h3l.5-4H13V6.5c0-1 .3-1.5 1.8-1.5H17V1.4C16.5 1.3 15 1.2 13.5 1.2c-3.3 0-5.5 2-5.5 5.7V9H5v4h3v9h5z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M4.5 3.5A2.5 2.5 0 1 1 2 6a2.5 2.5 0 0 1 2.5-2.5zM2.5 8.5h4V21h-4zM9 8.5h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.7c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.4" fill="#fff"/></svg></a>
       </div>
     </div>
   </div>
 </footer>
 
-<!-- ================= QUOTE MODAL ================= -->
-<div class="qmodal" id="qmodal">
-  <div class="qmodal-card" role="dialog" aria-modal="true" aria-label="اطلب عرض سعر من ROUTEWISE">
-    <button class="qmodal-x" id="qmodalX" aria-label="إغلاق">&times;</button>
-    <div class="qmodal-head">
-      <span class="eyebrow">مجاناً &middot; هنرد خلال ساعة</span>
-      <h3>انقل شحناتك مع ROUTEWISE</h3>
-      <p>قولنا تفاصيل شحنتك، وحد من فريق ROUTEWISE هيكلمك بسرعة.</p>
-    </div>
-    <div id="qmBody"></div>
-  </div>
-</div>
-
 <script>
+/* ---- nav scroll ---- */
 const nav=document.getElementById('nav');
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
+
+/* ---- mobile menu ---- */
 const burger=document.getElementById('burger'),mmenu=document.getElementById('mmenu');
 burger.addEventListener('click',()=>{mmenu.classList.toggle('open');document.body.style.overflow=mmenu.classList.contains('open')?'hidden':''});
 mmenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mmenu.classList.remove('open');document.body.style.overflow=''}));
 
+/* ---- trust marquee ---- */
 const mtrack=document.getElementById('mtrack');
 const BRANDS=[['Coca-Cola', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20175%2040%22%3E%3Ctext%20x%3D%2287.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Brush%20Script%20MT%2CSegoe%20Script%2Ccursive%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20font-style%3D%22italic%22%20letter-spacing%3D%220%22%20fill%3D%22%23E4002B%22%3ECoca-Cola%3C%2Ftext%3E%3C%2Fsvg%3E'], ['Hapag-Lloyd', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20171%2040%22%3E%3Ctext%20x%3D%2285.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20font-style%3D%22normal%22%20letter-spacing%3D%220%22%20fill%3D%22%23F26B21%22%3EHapag-Lloyd%3C%2Ftext%3E%3C%2Fsvg%3E'], ['WLT Logistics', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20185%2040%22%3E%3Ctext%20x%3D%2292.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22800%22%20font-style%3D%22normal%22%20letter-spacing%3D%220%22%20fill%3D%22%23161E3C%22%3EWLT%20Logistics%3C%2Ftext%3E%3C%2Fsvg%3E'], ['Coca-Cola', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20175%2040%22%3E%3Ctext%20x%3D%2287.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Brush%20Script%20MT%2CSegoe%20Script%2Ccursive%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20font-style%3D%22italic%22%20letter-spacing%3D%220%22%20fill%3D%22%23E4002B%22%3ECoca-Cola%3C%2Ftext%3E%3C%2Fsvg%3E'], ['Hapag-Lloyd', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20171%2040%22%3E%3Ctext%20x%3D%2285.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20font-style%3D%22normal%22%20letter-spacing%3D%220%22%20fill%3D%22%23F26B21%22%3EHapag-Lloyd%3C%2Ftext%3E%3C%2Fsvg%3E'], ['WLT Logistics', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20185%2040%22%3E%3Ctext%20x%3D%2292.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22800%22%20font-style%3D%22normal%22%20letter-spacing%3D%220%22%20fill%3D%22%23161E3C%22%3EWLT%20Logistics%3C%2Ftext%3E%3C%2Fsvg%3E'], ['Coca-Cola', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20175%2040%22%3E%3Ctext%20x%3D%2287.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Brush%20Script%20MT%2CSegoe%20Script%2Ccursive%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20font-style%3D%22italic%22%20letter-spacing%3D%220%22%20fill%3D%22%23E4002B%22%3ECoca-Cola%3C%2Ftext%3E%3C%2Fsvg%3E'], ['Hapag-Lloyd', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20171%2040%22%3E%3Ctext%20x%3D%2285.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20font-style%3D%22normal%22%20letter-spacing%3D%220%22%20fill%3D%22%23F26B21%22%3EHapag-Lloyd%3C%2Ftext%3E%3C%2Fsvg%3E'], ['WLT Logistics', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20185%2040%22%3E%3Ctext%20x%3D%2292.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22800%22%20font-style%3D%22normal%22%20letter-spacing%3D%220%22%20fill%3D%22%23161E3C%22%3EWLT%20Logistics%3C%2Ftext%3E%3C%2Fsvg%3E'], ['Coca-Cola', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20175%2040%22%3E%3Ctext%20x%3D%2287.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Brush%20Script%20MT%2CSegoe%20Script%2Ccursive%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20font-style%3D%22italic%22%20letter-spacing%3D%220%22%20fill%3D%22%23E4002B%22%3ECoca-Cola%3C%2Ftext%3E%3C%2Fsvg%3E'], ['Hapag-Lloyd', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20171%2040%22%3E%3Ctext%20x%3D%2285.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20font-style%3D%22normal%22%20letter-spacing%3D%220%22%20fill%3D%22%23F26B21%22%3EHapag-Lloyd%3C%2Ftext%3E%3C%2Fsvg%3E'], ['WLT Logistics', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20185%2040%22%3E%3Ctext%20x%3D%2292.5%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%20font-family%3D%22Plus%20Jakarta%20Sans%2CArial%2CHelvetica%2Csans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22800%22%20font-style%3D%22normal%22%20letter-spacing%3D%220%22%20fill%3D%22%23161E3C%22%3EWLT%20Logistics%3C%2Ftext%3E%3C%2Fsvg%3E']];
 let logos='';BRANDS.forEach(b=>logos+=`<img src="${b[1]}" alt="${b[0]}" loading="lazy">`);
@@ -785,14 +917,15 @@ const PRESS=[['Forbes', 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww
 let ph='';PRESS.forEach(p=>ph+=`<div class="pchip"><img src="${p[1]}" alt="${p[0]}" loading="lazy"></div>`);
 document.getElementById('ptrack').innerHTML=ph+ph;
 
+/* ---- value cards ---- */
 const values=[
-  {t:'أسعار تنافسية',d:'أسعار حقيقية حسب السوق ومن غير رسوم مخفية — آلاف الناقلين بيتنافسوا على شحنتك، فبتدفع أقل من غير ما تأثر على جودة الخدمة.',
+  {t:'Price competitiveness',d:'Sharp, market-driven rates with no hidden fees — thousands of carriers competing to move your load keep costs in check, without compromising service.',
    i:'<circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M14.5 9c-.6-.6-1.5-1-2.5-1-1.7 0-3 .9-3 2.1 0 1 .8 1.6 2.6 1.9 1.9.4 2.9 1 2.9 2.1 0 1.3-1.4 2.1-3 2.1-1.2 0-2.2-.5-2.7-1.2M12 6v2M12 16v2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'},
-  {t:'الموثوقية',d:'حركة أسهل في سلسلة التوريد، وقدرة أعلى على التوسع، ومعدل تنفيذ قوي يخليك تركز على عملائك.',
+  {t:'Reliability',d:'Hassle-free movement through the supply chain — scalability and a high fulfillment rate so you can focus on your customers.',
    i:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'},
-  {t:'الرؤية الكاملة',d:'تحكّم ووضوح من خلال تتبّع GPS، وتحديثات مباشرة، ولوحة واحدة لكل شحناتك.',
+  {t:'Visibility',d:'Transparency and control through GPS tracking, live updates and a centralized dashboard.',
    i:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="2"/>'},
-  {t:'الشفافية',d:'تابع شحناتك السابقة والجايّة، وشوف المستندات والبيانات المالية وتفاصيل التحميل والتسليم.',
+  {t:'Transparency',d:'See past and upcoming loads with relevant documents, financials and every pickup and drop-off detail.',
    i:'<rect x="4" y="3" width="16" height="18" rx="2" stroke="#fff" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'}
 ];
 document.getElementById('values').innerHTML=values.map((v,n)=>`
@@ -801,16 +934,17 @@ document.getElementById('values').innerHTML=values.map((v,n)=>`
     <h3>${v.t}</h3><p>${v.d}</p>
   </div>`).join('');
 
+/* ---- testimonials ---- */
 const tdata=[
-  {q:"ROUTEWISE بتوفرلنا الشاحنات خلال 5 ساعات من الطلب. خلّصونا من تأخير التسليم بفضل التزامهم بالمواعيد، وبنبقى متابعين شحناتنا بتحديثات يومية — وده فرق معانا جداً.",n:"تسنيم",r:"مديرة العمليات، WLT Logistics",a:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E15C14%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23BB3600%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2262%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3ET%3C%2Ftext%3E%3C%2Fsvg%3E"},
-  {q:"ROUTEWISE مميزة في تتبّع الشحنات، ومعدل التنفيذ، والالتزام بالمواعيد — وده أساسي في حساب جداولنا. النقل معاهم بياخد وقت أقل، ومجهود أقل، وناس أقل.",n:"مريم خالد",r:"مديرة علاقات العملاء، كوكا كولا",a:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E4002B%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A80020%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2262%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3EMK%3C%2Ftext%3E%3C%2Fsvg%3E"},
-  {q:"فريق ROUTEWISE فاهم السوق كويس جداً. ساعدونا نحقق توقعاتنا، وكانوا بينبهونا بدري لأي عقبات عشان نتفاداها قبل ما تحصل.",n:"برافين فرانسيس",r:"وكيل تنفيذ بري، النقل والتخليص الجمركي",a:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23303856%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23161E3C%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2262%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3EPF%3C%2Ftext%3E%3C%2Fsvg%3E"},
-  {q:"مبسوطين جداً بالشغل مع ROUTEWISE. مش سهل تلاقي أسعار تنافسية وأداء كويس في نفس الوقت — بس مع ROUTEWISE ده موجود.",n:"ريزا بيريكت",r:"منسّقة مركز جودة الخدمة، هاباغ-لويد",a:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F26B21%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C14E10%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2262%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3ERB%3C%2Ftext%3E%3C%2Fsvg%3E"}
+  {q:"ROUTEWISE has been providing us with trucks within 5 hours from requesting them. They eliminated late deliveries thanks to their on-time performance, and we receive daily updates on our loads — which is amazing.",n:"Tasneem",r:"Operations Manager, WLT Logistics",a:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E15C14%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23BB3600%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2262%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3ET%3C%2Ftext%3E%3C%2Fsvg%3E"},
+  {q:"ROUTEWISE has an edge with shipment tracking, fulfillment and on-time performance — crucial for our timeline calculation. Trucking with them costs less time, less effort and less workforce.",n:"Maryam Khaled",r:"CDE & Customer Relationship Manager, Coca-Cola",a:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E4002B%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A80020%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2262%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3EMK%3C%2Ftext%3E%3C%2Fsvg%3E"},
+  {q:"Thanks to ROUTEWISE's experienced team and their in-depth knowledge of the market, they helped us deliver on our expectations and proactively alerted us to hassles to eliminate them beforehand.",n:"Praveen Francis",r:"Landside Execution Agent, Transportation & CHB",a:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23303856%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23161E3C%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2262%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3EPF%3C%2Ftext%3E%3C%2Fsvg%3E"},
+  {q:"We are very happy to work with ROUTEWISE. It's not easy to find competitive rates and good performance — but it's possible with ROUTEWISE.",n:"Riza Bereket",r:"Quality Service Coordinator, Hapag-Lloyd",a:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F26B21%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C14E10%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2262%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%3ERB%3C%2Ftext%3E%3C%2Fsvg%3E"}
 ];
 const ttrack=document.getElementById('ttrack'),tdots=document.getElementById('tdots');
 ttrack.innerHTML=tdata.map(t=>`
   <div class="tslide"><div class="tcard">
-    <div class="quote-mark">&rdquo;</div>
+    <div class="quote-mark">&ldquo;</div>
     <blockquote>${t.q}</blockquote>
     <div class="who">
       <img src="${t.a}" alt="" onerror="this.style.background='#161E3C'">
@@ -819,7 +953,7 @@ ttrack.innerHTML=tdata.map(t=>`
   </div></div>`).join('');
 tdots.innerHTML=tdata.map((_,i)=>`<button data-i="${i}" class="${i===0?'on':''}"></button>`).join('');
 let ti=0;const tN=tdata.length;
-function tgo(i){ti=(i+tN)%tN;ttrack.style.transform=`translateX(${ti*100}%)`;
+function tgo(i){ti=(i+tN)%tN;ttrack.style.transform=`translateX(-${ti*100}%)`;
   tdots.querySelectorAll('button').forEach((b,n)=>b.classList.toggle('on',n===ti));}
 document.getElementById('tnext').onclick=()=>tgo(ti+1);
 document.getElementById('tprev').onclick=()=>tgo(ti-1);
@@ -827,37 +961,63 @@ tdots.querySelectorAll('button').forEach(b=>b.onclick=()=>tgo(+b.dataset.i));
 let tauto=setInterval(()=>tgo(ti+1),6500);
 ttrack.addEventListener('pointerdown',()=>clearInterval(tauto));
 
+
+/* ---- enhancements: active testimonial + eased counters ---- */
+(function(){
+  var slides=document.querySelectorAll('.tslide');
+  function mark(){var i=(typeof ti==='number')?ti:0;slides.forEach(function(s,n){s.classList.toggle('active',n===i)})}
+  mark();
+  var tt=document.getElementById('ttrack');
+  if(tt)new MutationObserver(mark).observe(tt,{attributes:true,attributeFilter:['style']});
+})();
+
+/* ---- reveal on scroll ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.16});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---- counters ---- */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;cio.unobserve(e.target);
   const el=e.target,target=+el.dataset.count,suf=el.dataset.suffix||'',div=+el.dataset.divide||1;
   let s=0;const step=target/60;
   const run=()=>{s+=step;if(s>=target){s=target}
-    el.textContent=(div>1?(s/div).toFixed(0):Math.round(s).toLocaleString('en-US'))+suf;
+    el.textContent=(div>1?(s/div).toFixed(0):Math.round(s).toLocaleString())+suf;
     if(s<target)requestAnimationFrame(run)};
   run();
 }),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 </script>
 
+<!-- ================= QUOTE MODAL ================= -->
+<div class="qmodal" id="qmodal">
+  <div class="qmodal-card" role="dialog" aria-modal="true" aria-label="Request a quote from ROUTEWISE">
+    <button class="qmodal-x" id="qmodalX" aria-label="Close">&times;</button>
+    <div class="qmodal-head">
+      <span class="eyebrow">Free &middot; 1-hour response</span>
+      <h3>Move your freight with ROUTEWISE</h3>
+      <p>Tell us about your load and a freight specialist will get back to you fast.</p>
+    </div>
+    <div id="qmBody"></div>
+  </div>
+</div>
+
 <script>
 (function(){
   function quoteFormHTML(){return '<div class="qform-wrap">'+
    '<form class="qform" novalidate>'+
-   '<div class="qrow"><label class="qfield"><span>الاسم بالكامل *</span><input name="name" required placeholder="مثال: سارة أحمد"></label>'+
-   '<label class="qfield"><span>الشركة *</span><input name="company" required placeholder="اسم الشركة"></label></div>'+
-   '<div class="qrow"><label class="qfield"><span>إيميل الشغل *</span><input type="email" name="email" required placeholder="you@company.com"></label>'+
-   '<label class="qfield"><span>رقم الموبايل *</span><input name="phone" required placeholder="+20 ..."></label></div>'+
-   '<div class="qrow"><label class="qfield"><span>السوق *</span><select name="market" required><option value="" disabled selected>اختار الدولة</option><option>مصر</option><option>السعودية</option><option>الإمارات العربية المتحدة</option></select></label>'+
-   '<label class="qfield"><span>مدينة التحميل *</span><input name="from" required placeholder="مثال: القاهرة"></label></div>'+
-   '<label class="qfield"><span>نوع الشاحنة</span><select name="truck"><option value="" disabled selected>اختار الشاحنة</option><option>مسطحة</option><option>مسطحة مزدوجة</option><option>جامبو مغلقة / مفتوحة</option><option>ستائر جانبية</option><option>مقطورة منخفضة</option><option>مبرّدة</option><option>قلّابة</option><option>بيك أب</option><option>مش متأكد دلوقتي</option></select></label>'+
-   '<label class="qfield"><span>تفاصيل الشحنة</span><textarea name="notes" rows="2" placeholder="الوجهة، نوع البضاعة، الوزن، أي متطلبات خاصة..."></textarea></label>'+
-   '<button type="submit" class="btn btn-primary qsubmit">ابعت طلب العرض <span class="arr">&rarr;</span></button>'+
-   '<p class="qnote">مجاناً ومن غير أي التزام &mdash; حد من فريق ROUTEWISE هيرد عليك خلال <b>ساعة عمل واحدة</b>.</p>'+
+   '<div class="qrow"><label class="qfield"><span>Full name *</span><input name="name" required placeholder="e.g. Sara Ahmed"></label>'+
+   '<label class="qfield"><span>Company *</span><input name="company" required placeholder="Company name"></label></div>'+
+   '<div class="qrow"><label class="qfield"><span>Work email *</span><input type="email" name="email" required placeholder="you@company.com"></label>'+
+   '<label class="qfield"><span>Phone *</span><input name="phone" required placeholder="+20 ..."></label></div>'+
+   '<div class="qrow"><label class="qfield"><span>Market *</span><select name="market" required><option value="" disabled selected>Select country</option><option>Egypt</option><option>Saudi Arabia</option><option>United Arab Emirates</option></select></label>'+
+   '<label class="qfield"><span>Pick-up city *</span><input name="from" required placeholder="e.g. Cairo"></label></div>'+
+   '<label class="qfield"><span>Truck type</span><select name="truck"><option value="" disabled selected>Select truck</option><option>Flatbed</option><option>Double Flatback</option><option>Closed / Open Jumbo</option><option>Curtain Sides</option><option>Lowboy Trailer</option><option>Reefer / Refrigerated</option><option>Tipper Truck</option><option>Pickup Truck</option><option>Not sure yet</option></select></label>'+
+   '<label class="qfield"><span>Shipment details</span><textarea name="notes" rows="2" placeholder="Destination, commodity, weight, special requirements..."></textarea></label>'+
+   '<button type="submit" class="btn btn-primary qsubmit">Request my quote <span class="arr">&rarr;</span></button>'+
+   '<p class="qnote">Free &amp; no commitment &mdash; a ROUTEWISE specialist replies within <b>one business hour</b>.</p>'+
    '</form>'+
    '<div class="qsuccess" hidden><div class="qs-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#0D944E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
-   '<h3>استلمنا طلبك</h3><p>شكراً — طلبك وصلنا. حد من فريق الشحن في ROUTEWISE هيكلمك قريب لتأكيد السعر والخطوات الجاية.</p></div>'+
+   '<h3>Request received</h3><p>Thanks &mdash; your request is in. A ROUTEWISE freight specialist will reach out shortly to confirm pricing and next steps.</p></div>'+
    '</div>';}
   function wireForm(wrap){
     var seg=wrap.querySelectorAll('.qseg-btn'),form=wrap.querySelector('.qform'),
@@ -866,7 +1026,7 @@ document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
     function setMode(m){
       for(var i=0;i<seg.length;i++)seg[i].classList.toggle('on',seg[i].dataset.mode===m);
       date.hidden=(m!=='book');
-      submit.innerHTML=(m==='book'?'أرسل طلب الحجز ':'ابعت طلب العرض ')+'<span class="arr">&rarr;</span>';
+      submit.innerHTML=(m==='book'?'Request booking ':'Request my quote ')+'<span class="arr">&rarr;</span>';
     }
     for(var i=0;i<seg.length;i++)(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});})(seg[i]);
     form.addEventListener('submit',function(e){
